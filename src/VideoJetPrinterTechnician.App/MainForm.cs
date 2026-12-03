@@ -46,6 +46,10 @@ namespace VideoJetPrinterTechnician.App
         private TextBox _searchBox;
         private Label _searchInfo;
         private Label _parameterDetails;
+        private ToolTip _parameterTreeToolTip;
+        private Timer _parameterTreeToolTipTimer;
+        private ParameterNode _parameterTreeHoverNode;
+        private Point _parameterTreeHoverPoint;
 
         private TabControl _rightTabs;
         private TabPage _parametersTab;
@@ -535,11 +539,25 @@ namespace VideoJetPrinterTechnician.App
                 ItemHeight = 22
             };
             _parameterTree.AfterSelect += (s, e) => { if (!_suppressEvents) RefreshParameterGrid(); };
+            _parameterTree.MouseMove += ParameterTree_MouseMove;
+            _parameterTree.MouseLeave += (s, e) => HideParameterTreeToolTip();
+            _parameterTreeToolTip = new ToolTip
+            {
+                AutoPopDelay = 15000,
+                InitialDelay = 400,
+                ReshowDelay = 100,
+                ShowAlways = true
+            };
+            _parameterTreeToolTipTimer = new Timer { Interval = 400 };
+            _parameterTreeToolTipTimer.Tick += ParameterTreeToolTipTimer_Tick;
             split.Panel1.Controls.Add(_parameterTree);
 
             var gridPanel = new Panel { Dock = DockStyle.Fill };
             _parameterGrid = UiHelpers.CreateGrid();
             _parameterGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            _parameterGrid.ShowCellToolTips = true;
+            _parameterGrid.CellMouseEnter += ParameterGrid_CellMouseEnter;
+            _parameterGrid.MouseEnter += (s, e) => HideParameterTreeToolTip();
             var nameColumn = UiHelpers.Column("name", "Параметр", 180);
             nameColumn.FillWeight = 26;
             nameColumn.MinimumWidth = 120;
@@ -985,8 +1003,7 @@ namespace VideoJetPrinterTechnician.App
                 var root = new TreeNode("Все параметры")
                 {
                     Tag = _document.Root,
-                    NodeFont = _folderFont,
-                    ToolTipText = "Полное дерево параметров"
+                    NodeFont = _folderFont
                 };
                 _parameterTree.Nodes.Add(root);
                 AddParameterNodes(root, _document.Root);
@@ -1007,7 +1024,6 @@ namespace VideoJetPrinterTechnician.App
                 var treeNode = new TreeNode(child.Name)
                 {
                     Tag = child,
-                    ToolTipText = string.IsNullOrEmpty(child.Path) ? child.Name : child.Path,
                     NodeFont = child.IsFolder ? _folderFont : _leafFont,
                     ForeColor = child.IsReadOnly ? Color.Gray : Color.Black
                 };
@@ -1065,7 +1081,8 @@ namespace VideoJetPrinterTechnician.App
                         node.DisplayValue,
                         node.Min,
                         node.Max);
-                    _parameterGrid.Rows[index].Tag = node;
+                    var row = _parameterGrid.Rows[index];
+                    row.Tag = node;
                 }
                 if (_parameterGrid.Rows.Count > 0)
                 {
@@ -1159,6 +1176,57 @@ namespace VideoJetPrinterTechnician.App
             if (node != null && node.IsReadOnly)
             {
                 e.CellStyle.ForeColor = Color.Gray;
+            }
+        }
+
+        private void ParameterTree_MouseMove(object sender, MouseEventArgs e)
+        {
+            var treeNode = _parameterTree.GetNodeAt(e.Location);
+            var parameter = treeNode?.Tag as ParameterNode;
+            if (ReferenceEquals(parameter, _parameterTreeHoverNode)) return;
+
+            _parameterTreeHoverNode = parameter;
+            _parameterTreeToolTip.Hide(_parameterTree);
+            _parameterTreeToolTipTimer.Stop();
+            if (parameter == null) return;
+
+            _parameterTreeHoverPoint = e.Location;
+            _parameterTreeToolTipTimer.Start();
+        }
+
+        private void ParameterTreeToolTipTimer_Tick(object sender, EventArgs e)
+        {
+            _parameterTreeToolTipTimer.Stop();
+            if (_parameterTreeHoverNode == null) return;
+
+            var text = ReferenceEquals(_parameterTreeHoverNode, _document?.Root)
+                ? ParameterHints.BuildRoot(_document)
+                : ParameterHints.Build(_parameterTreeHoverNode);
+            _parameterTreeToolTip.Show(
+                text,
+                _parameterTree,
+                _parameterTreeHoverPoint.X + 18,
+                _parameterTreeHoverPoint.Y + 18,
+                15000);
+        }
+
+        private void HideParameterTreeToolTip()
+        {
+            _parameterTreeToolTipTimer?.Stop();
+            _parameterTreeHoverNode = null;
+            _parameterTreeToolTip?.Hide(_parameterTree);
+        }
+
+        private void ParameterGrid_CellMouseEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || e.RowIndex >= _parameterGrid.Rows.Count) return;
+            var row = _parameterGrid.Rows[e.RowIndex];
+            var node = row.Tag as ParameterNode;
+            if (node == null) return;
+            var cell = row.Cells[e.ColumnIndex];
+            if (string.IsNullOrEmpty(cell.ToolTipText))
+            {
+                cell.ToolTipText = ParameterHints.Build(node);
             }
         }
 

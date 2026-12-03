@@ -24,7 +24,8 @@ namespace VideoJetPrinterTechnician.Core.Model
                 { "PrintOrientation|0", "Прямая" },
                 { "PrintOrientation|1", "Обратная" },
                 { "RibbonColour|0", "Чёрная" },
-                { "RibbonColour|1", "Белая" }
+                { "RibbonColour|1", "Белая" },
+                { "RibbonColour|2", "Другой" }
             };
 
         public static string FormatValue(ParameterNode node)
