@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VideoJetPrinterTechnician.ServiceHost</RootNamespace>
+    <AssemblyName>VideoJetPrinterTechnician.ServiceHost</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Core\VideoJetPrinterTechnician.Core.csproj" />
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Protocol\VideoJetPrinterTechnician.Protocol.csproj" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\vendor\ZBC2.dll" Condition="Exists('..\..\vendor\ZBC2.dll')">
+      <Link>ZBC2.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+
+

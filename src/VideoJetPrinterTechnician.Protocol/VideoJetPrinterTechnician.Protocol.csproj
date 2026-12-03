@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VideoJetPrinterTechnician.Protocol</RootNamespace>
+    <AssemblyName>VideoJetPrinterTechnician.Protocol</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ZBC2.Interop">
+      <HintPath>..\..\lib\ZBC2.Interop.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\vendor\ZBC2.dll" Condition="Exists('..\..\vendor\ZBC2.dll')">
+      <Link>ZBC2.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+
+

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VideoJetPrinterTechnician.App</RootNamespace>
+    <AssemblyName>VideoJetPrinterTechnician</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>VideoJet Printer Technician</AssemblyTitle>
+    <Product>VideoJet Printer Technician</Product>
+    <Description>Parameter backup and restore for VideoJet printers</Description>
+    <Company>VideoJet Printer Technician</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Core\VideoJetPrinterTechnician.Core.csproj" />
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Protocol\VideoJetPrinterTechnician.Protocol.csproj" />
+    <ProjectReference Include="..\VideoJetPrinterTechnician.ServiceHost\VideoJetPrinterTechnician.ServiceHost.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\vendor\ZBC2.dll" Condition="Exists('..\..\vendor\ZBC2.dll')">
+      <Link>ZBC2.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+
+

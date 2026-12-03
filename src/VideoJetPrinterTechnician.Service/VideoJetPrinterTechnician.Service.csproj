@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VideoJetPrinterTechnician.Service</RootNamespace>
+    <AssemblyName>VideoJetPrinterTechnician.Service</AssemblyName>
+    <AssemblyTitle>VideoJet Printer Technician Service</AssemblyTitle>
+    <Product>VideoJet Printer Technician</Product>
+    <Description>Service mode for VideoJet Printer Technician</Description>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Core\VideoJetPrinterTechnician.Core.csproj" />
+    <ProjectReference Include="..\VideoJetPrinterTechnician.Protocol\VideoJetPrinterTechnician.Protocol.csproj" />
+    <ProjectReference Include="..\VideoJetPrinterTechnician.ServiceHost\VideoJetPrinterTechnician.ServiceHost.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\vendor\ZBC2.dll" Condition="Exists('..\..\vendor\ZBC2.dll')">
+      <Link>ZBC2.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+
+

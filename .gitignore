@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+dist/
+*.user
+*.suo
+TestResults/
+tools/*.exe
+vendor/ZBC2.dll
