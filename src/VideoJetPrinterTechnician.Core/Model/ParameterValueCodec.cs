@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
 
 namespace VideoJetPrinterTechnician.Core.Model
 {
@@ -233,7 +231,9 @@ namespace VideoJetPrinterTechnician.Core.Model
                 bits++;
                 value >>= 1;
             }
-            if (bits < 2 || bits > 32 || max != ((1u << bits) - 1)) return false;
+            if (bits < 2 || bits > 32) return false;
+            if (bits < 32 && max != ((1u << bits) - 1)) return false;
+            if (bits == 32 && max != uint.MaxValue) return false;
 
             // Если максимальное значение совпадает с последним кодом состояния,
             // это обычный перечислимый список, а не битовая маска.
