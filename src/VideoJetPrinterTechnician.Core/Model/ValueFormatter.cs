@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using VideoJetPrinterTechnician.Core.Model;
 
@@ -38,10 +39,18 @@ namespace VideoJetPrinterTechnician.Core.Model
             }
             if (node.Kind == ParameterKind.State)
             {
-                var label = GetStateLabel(node.StateType, raw);
+                var label = GetStateLabel(ParameterValueCodec.GetStateType(node) ?? node.StateType, raw);
                 if (!string.IsNullOrEmpty(label))
                 {
                     return label + " (" + raw + ")";
+                }
+            }
+            if (node.Kind == ParameterKind.Numeric)
+            {
+                var decoded = ParameterValueCodec.FormatStateNumeric(node, raw);
+                if (!string.IsNullOrEmpty(decoded))
+                {
+                    return decoded + " (" + raw + ")";
                 }
             }
             if (node.Kind == ParameterKind.String && raw.Length == 0)
@@ -58,7 +67,19 @@ namespace VideoJetPrinterTechnician.Core.Model
         public static string GetStateLabel(string stateType, string value)
         {
             var key = (stateType ?? string.Empty) + "|" + (value ?? string.Empty);
-            return StateLabels.TryGetValue(key, out var label) ? label : null;
+            if (StateLabels.TryGetValue(key, out var label)) return label;
+            return StateTypeCatalog.GetLabel(stateType, value);
+        }
+
+        public static IReadOnlyList<StateOption> GetStateOptions(string stateType)
+        {
+            var result = new System.Collections.Generic.List<StateOption>();
+            foreach (var option in StateTypeCatalog.GetOptions(stateType))
+            {
+                var label = GetStateLabel(stateType, option.Id.ToString(CultureInfo.InvariantCulture));
+                result.Add(new StateOption(option.Id, label ?? option.Text));
+            }
+            return result;
         }
 
         public static bool IsEncryptedPassword(ParameterNode node)

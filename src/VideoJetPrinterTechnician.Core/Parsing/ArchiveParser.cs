@@ -221,17 +221,40 @@ namespace VideoJetPrinterTechnician.Core.Parsing
                     var range = string.IsNullOrEmpty(node.Min) && string.IsNullOrEmpty(node.Max)
                         ? null
                         : "диапазон " + (node.Min ?? "?") + ".." + (node.Max ?? "?");
-                    var type = string.IsNullOrEmpty(node.NumericType) ? null : node.NumericType;
-                    return string.Join("; ", new[] { type, range }.Where(s => !string.IsNullOrEmpty(s)));
+                    string values = null;
+                    var stateType = ParameterValueCodec.GetStateType(node);
+                    if (!string.IsNullOrEmpty(stateType))
+                    {
+                        if (ParameterValueCodec.IsOutputConfigType(stateType))
+                        {
+                            values = "события активации и деактивации";
+                        }
+                        else if (ParameterValueCodec.IsInputConfigType(stateType))
+                        {
+                            values = "назначения входов";
+                        }
+                        else if (ParameterValueCodec.LooksLikeBitMask(node, out var bitCount))
+                        {
+                            values = "битовая маска, " + bitCount + " бит";
+                        }
+                        else
+                        {
+                            values = "вариантов: " + (StateTypeCatalog.GetMaxId(stateType) + 1);
+                        }
+                    }
+                    return string.Join("; ", new[] { values, range }.Where(s => !string.IsNullOrEmpty(s)));
 
                 case ParameterKind.String:
                     var limits = string.IsNullOrEmpty(node.Max) ? null : "до " + node.Max + " симв.";
                     var mask = string.IsNullOrEmpty(node.Mask) ? null : "маска: " + node.Mask;
-                    return string.Join("; ", new[] { node.StringType, limits, mask }.Where(s => !string.IsNullOrEmpty(s)));
+                    return string.Join("; ", new[] { limits, mask }.Where(s => !string.IsNullOrEmpty(s)));
 
                 case ParameterKind.State:
-                    var states = string.IsNullOrEmpty(node.Max) ? null : "значения 0.." + node.Max;
-                    return string.Join("; ", new[] { node.StateType, states }.Where(s => !string.IsNullOrEmpty(s)));
+                    var count = StateTypeCatalog.GetOptions(ParameterValueCodec.GetStateType(node) ?? node.StateType).Count;
+                    var states = count > 0
+                        ? "вариантов: " + count
+                        : (string.IsNullOrEmpty(node.Max) ? null : "значения 0.." + node.Max);
+                    return states;
 
                 case ParameterKind.DateTime:
                     return "формат dd/MM/yyyy HH:mm:ss";

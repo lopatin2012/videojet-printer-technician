@@ -1,0 +1,1972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateTypes source="CLARiTYConfig 5.05.00 en.lang.xml">
+  <StateType id="JobOrientation">
+    <S id="0" t="0°" />
+    <S id="1" t="90°" />
+    <S id="2" t="180°" />
+    <S id="3" t="270°" />
+  </StateType>
+  <StateType id="QAStatus">
+    <S id="0" t="Not Tested" />
+    <S id="1" t="Passed" />
+    <S id="2" t="Failed" />
+  </StateType>
+  <StateType id="AvailabilitySortBy">
+    <S id="0" t="Sort By Downtime" />
+    <S id="1" t="Sort By Frequency" />
+  </StateType>
+  <StateType id="AvailabilitySelectType">
+    <S id="0" t="Printer Availability" />
+    <S id="1" t="Operational Availability &quot;Power On&quot; time" />
+    <S id="2" t="Operational Availability &quot;Jets On&quot; time" />
+  </StateType>
+  <StateType id="NewAvailabilitySelectType">
+    <S id="0" t="Printer Availability" />
+    <S id="1" t="Operational Availability &quot;Power On&quot; time" />
+    <S id="2" t="Operational Availability &quot;Running&quot; time" />
+  </StateType>
+  <StateType id="AvailabilitySelectTimeFrame">
+    <S id="0" t="30 days" />
+    <S id="1" t="90 days" />
+    <S id="2" t="Current" />
+    <S id="3" t="Month 1" />
+    <S id="4" t="Month 2" />
+    <S id="5" t="Month 3" />
+    <S id="6" t="Month 4" />
+    <S id="7" t="Month 5" />
+    <S id="8" t="Month 6" />
+  </StateType>
+  <StateType id="QATestResult">
+    <S id="0" t="Not Run" />
+    <S id="1" t="Passed" />
+    <S id="2" t="Failed" />
+  </StateType>
+  <StateType id="BarcodeSelectMode">
+    <S id="0" t="Job Name" />
+    <S id="1" t="Primary Packaging Code" />
+  </StateType>
+  <StateType id="BluetoothBroadcastState">
+    <S id="0" t="Off" />
+    <S id="1" t="2 minutes" />
+    <S id="2" t="5 minutes" />
+    <S id="3" t="10 minutes" />
+    <S id="4" t="Always" />
+  </StateType>
+  <StateType id="EncoderType">
+    <S id="0" t="Quadrature" />
+    <S id="1" t="Single Phase" />
+  </StateType>
+  <StateType id="PrinterHand">
+    <S id="0" t="Left" />
+    <S id="1" t="Right" />
+    <S id="2" t="Requires Setting" />
+  </StateType>
+  <StateType id="HeadParked">
+    <S id="0" t="Home" />
+    <S id="1" t="Parked" />
+  </StateType>
+  <StateType id="InOut">
+    <S id="0" t="In" />
+    <S id="1" t="Out" />
+  </StateType>
+  <StateType id="PrinterType">
+    <S id="0" t="Intermittent" />
+    <S id="1" t="Continuous" />
+  </StateType>
+  <StateType id="LabellerMode">
+    <S id="0" t="Labeller Only" />
+    <S id="1" t="Coder Only" />
+    <S id="2" t="Both" />
+  </StateType>
+  <StateType id="AbortPrintMode">
+    <S id="0" t="Resume on Speedup" />
+    <S id="1" t="Abort Instantly" />
+    <S id="2" t="Abort After Timeout" />
+    <S id="3" t="Print" />
+  </StateType>
+  <StateType id="UnprintedPackBehaviour">
+    <S id="0" t="No Fault" />
+    <S id="1" t="Fault on Underspeed Packs" />
+    <S id="2" t="Fault on All Unprinted Packs" />
+  </StateType>
+  <StateType id="PrintHeadWidth">
+    <S id="0" t="53mm" />
+    <S id="1" t="107mm" />
+  </StateType>
+  <StateType id="PrintheadWidthZPPLite">
+    <S id="0" t="53mm" />
+    <S id="1" t="32mm" />
+  </StateType>
+  <StateType id="ImageMemorySize">
+    <S id="0" t="Standard" />
+    <S id="1" t="Large" />
+  </StateType>
+  <StateType id="HeaterModeZPP">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Cold Room Environment" />
+    <S id="2" t="High Speed Printing" />
+  </StateType>
+  <StateType id="RibbonColour">
+    <S id="0" t="Black" />
+    <S id="1" t="White" />
+    <S id="2" t="Other" />
+  </StateType>
+  <StateType id="RibbonTypeZPP">
+    <S id="0" t="Standard/Premium" />
+    <S id="1" t="High Speed" />
+    <S id="2" t="Long/Ultra" />
+  </StateType>
+  <StateType id="EndOfReelDetection">
+    <S id="0" t="Reactive" />
+    <S id="1" t="Predictive" />
+  </StateType>
+  <StateType id="HighThroughtput">
+    <S id="0" t="No" />
+    <S id="1" t="Maximum Throughput (Smaller Ribbon Capacity)" />
+    <S id="2" t="Increased Throughput (Normal Ribbon Capacity)" />
+  </StateType>
+  <StateType id="ZPPPrintInputs">
+    <S id="0" t="Print Sensor 1" />
+    <S id="1" t="Print Sensor 2" />
+  </StateType>
+  <StateType id="NumInputConfigZPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Print Sensor 1" />
+    <S id="2" t="Print Sensor 2" />
+    <S id="3" t="Inhibit Print" />
+    <S id="4" t="Print Input Select" />
+    <S id="5" t="External Error" />
+    <S id="6" t="Clear Print Queue" />
+    <S id="7" t="Product Ready" />
+    <S id="8" t="IP Address Reset" />
+  </StateType>
+  <StateType id="NumOutputConfigZPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Warning" />
+    <S id="3" t="Printer Is Busy" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Labeller May Feed Labels" />
+    <S id="6" t="Print Cycle Starts" />
+    <S id="7" t="Printer Is Offline" />
+    <S id="8" t="Printer Leaves Warning" />
+    <S id="9" t="Printer Is Not Busy" />
+    <S id="10" t="Printer Finishes Printing" />
+    <S id="11" t="Labeller May Not Feed Labels" />
+    <S id="12" t="Print Cycle Completes" />
+    <S id="13" t="Job Update Queue Is Full" />
+    <S id="14" t="Job Update Queue Is Not Full" />
+    <S id="15" t="New Job Allocation Received" />
+    <S id="16" t="Job Allocation Complete" />
+    <S id="17" t="Print Failed" />
+    <S id="18" t="Printer Leaves Fault" />
+    <S id="19" t="Printer Enters Fault" />
+    <S id="20" t="Print Signal Ignored" />
+    <S id="21" t="Job Update Queue Is Empty" />
+    <S id="22" t="Job Update Queue Is Not Empty" />
+    <S id="23" t="New Job Allocation Rendered" />
+    <S id="24" t="Job Allocation Aborted" />
+    <S id="25" t="Low Speed Pack" />
+    <S id="26" t="Job Update Queue Is High" />
+    <S id="27" t="Job Update Queue Is Not High" />
+    <S id="28" t="Job Update Queue Is Low" />
+    <S id="29" t="Job Update Queue Is Not Low" />
+    <S id="30" t="Multi Print Job Is Active" />
+    <S id="31" t="Multi Print Job Not Active" />
+    <S id="32" t="Job Is Active" />
+    <S id="33" t="Job Is Not Active" />
+  </StateType>
+  <StateType id="InputSelection">
+    <S id="0" t="Off" />
+    <S id="1" t="On" />
+    <S id="2" t="Disabled" />
+  </StateType>
+  <StateType id="EncodeTrigger">
+    <S id="0" t="Automatically" />
+    <S id="1" t="On Print Signal" />
+    <S id="2" t="On Print Underspeed" />
+  </StateType>
+  <StateType id="PrintDarknessCompensation">
+    <S id="0" t="Standard" />
+    <S id="1" t="Cold Room" />
+  </StateType>
+  <StateType id="EncoderSourceZPP">
+    <S id="0" t="24 Volt Push-Pull Inputs" />
+    <S id="1" t="RS422 Inputs" />
+  </StateType>
+  <StateType id="RibbonSavingZPP">
+    <S id="0" t="None" />
+    <S id="1" t="Interleaved Images" />
+    <S id="2" t="Radial Printing" />
+    <S id="3" t="Intermittent Stripes" />
+  </StateType>
+  <StateType id="ProfilerModeZPP">
+    <S id="0" t="None" />
+    <S id="1" t="Feed Tension" />
+    <S id="2" t="Average Tension" />
+    <S id="3" t="Diameters" />
+  </StateType>
+  <StateType id="PrintHeadToPlattenGap">
+    <S id="0" t="0.5 mm" />
+    <S id="1" t="1.0 mm" />
+    <S id="2" t="1.5 mm" />
+    <S id="3" t="2.0 mm" />
+    <S id="4" t="2.5 mm" />
+    <S id="5" t="3.0 mm" />
+    <S id="6" t="3.5 mm" />
+    <S id="7" t="4.0 mm" />
+    <S id="8" t="4.5 mm" />
+  </StateType>
+  <StateType id="NumOutputConfigNPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Warning" />
+    <S id="3" t="Printer Is Busy" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Labeller May Feed Labels" />
+    <S id="6" t="Print Cycle Starts" />
+    <S id="7" t="Printer Is Offline" />
+    <S id="8" t="Printer Leaves Warning" />
+    <S id="9" t="Printer Is Not Busy" />
+    <S id="10" t="Printer Finishes Printing" />
+    <S id="11" t="Labeller May Not Feed Labels" />
+    <S id="12" t="Print Cycle Completes" />
+    <S id="13" t="Job Update Queue Is Full" />
+    <S id="14" t="Job Update Queue Is Not Full" />
+    <S id="15" t="New Job Allocation Received" />
+    <S id="16" t="Job Allocation Complete" />
+    <S id="17" t="Print Failed" />
+    <S id="18" t="Printer Leaves Fault" />
+    <S id="19" t="Printer Enters Fault" />
+    <S id="20" t="Print Signal Ignored" />
+    <S id="21" t="Job Update Queue Is Empty" />
+    <S id="22" t="Job Update Queue Is Not Empty" />
+    <S id="23" t="New Job Allocation Rendered" />
+    <S id="24" t="Job Allocation Aborted" />
+    <S id="25" t="Low Speed Pack" />
+    <S id="26" t="Job Update Queue Is High" />
+    <S id="27" t="Job Update Queue Is Not High" />
+    <S id="28" t="Job Update Queue Is Low" />
+    <S id="29" t="Job Update Queue Is Not Low" />
+    <S id="30" t="Multi Print Job Is Active" />
+    <S id="31" t="Multi Print Job Not Active" />
+    <S id="32" t="Job Is Active" />
+    <S id="33" t="Job Is Not Active" />
+    <S id="34" t="Reject Is Active" />
+    <S id="35" t="Reject Is Not Active" />
+    <S id="36" t="Low Ribbon Is Active" />
+    <S id="37" t="Low Ribbon Is Not Active" />
+    <S id="38" t="Radial Traverse Step Is Active" />
+    <S id="39" t="Radial Traverse Step Is Not Active" />
+    <S id="40" t="Radial Traverse Direction Is Active" />
+    <S id="41" t="Radial Traverse Direction Is Not Active" />
+  </StateType>
+  <StateType id="NimitzPrintheadWidth">
+    <S id="0" t="Unknown" />
+    <S id="1" t="107mm" />
+    <S id="2" t="53mm" />
+    <S id="3" t="160mm" />
+    <S id="4" t="32mm" />
+  </StateType>
+  <StateType id="NimitzSafeMode">
+    <S id="0" t="There is a fault with the connection to the printhead.&#xD;&#xD;Please power down the printer and check that the printhead is firmly plugged in and that there is no obvious damage to the cable.&#xD;&#xD;If the problem persists replace either the printhead or the Camera, Ribbon &amp; Printhead PCB." />
+    <S id="1" t="A fault has been detected on the main PCB with the connection to the printhead.&#xD;&#xD;Please power down the machine and replace the main PCB. " />
+  </StateType>
+  <StateType id="iAssureMode">
+    <S id="0" t="Off" />
+    <S id="1" t="Machine Stop Mode" />
+    <S id="2" t="Reject Mode" />
+    <S id="3" t="Both Modes" />
+  </StateType>
+  <StateType id="iAssureCaptureMode">
+    <S id="0" t="Error Detection Mode" />
+    <S id="1" t="Diagnostic Mode" />
+    <S id="2" t="Live Mode" />
+  </StateType>
+  <StateType id="NimitzRibbonType">
+    <S id="0" t="BASIC" />
+    <S id="1" t="STANDARD" />
+    <S id="2" t="SUPER STANDARD" />
+    <S id="3" t="PREMIUM" />
+    <S id="4" t="ULTRA" />
+  </StateType>
+  <StateType id="iAssureScalerFailure">
+    <S id="0" t="There was a failure for an unknown reason." />
+    <S id="1" t="There was excessive ribbon tracking towards the printer baseplate." />
+    <S id="2" t="There was excessive ribbon tracking towards the printer cassette." />
+    <S id="3" t="The iAssure sensor could not detect the print." />
+    <S id="4" t="The quality of the print was too poor." />
+  </StateType>
+  <StateType id="iAssureSensorStatus">
+    <S id="0" t="Requires Calibration" />
+    <S id="1" t="Remove Cassette to Check" />
+    <S id="2" t="Requires Cleaning" />
+    <S id="3" t="Good" />
+  </StateType>
+  <StateType id="IAssurePrintingMode">
+    <S id="0" t="Supported" />
+    <S id="1" t="iAssure is not currently supported in High Speed Printing Mode" />
+    <S id="2" t="iAssure is not currently supported in High Throughput Mode" />
+    <S id="3" t="iAssure is not currently supported in Radial Printing Mode" />
+    <S id="4" t="iAssure is not currently supported in Interleaved Images Mode" />
+  </StateType>
+  <StateType id="HeadInOutPulseType">
+    <S id="0" t="Min" />
+    <S id="1" t="Low" />
+    <S id="2" t="Medium" />
+    <S id="3" t="Max" />
+  </StateType>
+  <StateType id="RibbonSavingIPP">
+    <S id="0" t="None" />
+    <S id="1" t="Radial Printing" />
+  </StateType>
+  <StateType id="NumInputConfigIndPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Print Sensor" />
+    <S id="2" t="Inhibit Print" />
+    <S id="3" t="External Error" />
+    <S id="4" t="Clear Print Queue" />
+    <S id="5" t="Product Ready" />
+    <S id="6" t="Reset Image Sequence" />
+    <S id="7" t="Reverse Image Sequence" />
+  </StateType>
+  <StateType id="NumOutputConfigIndPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Warning" />
+    <S id="3" t="Printer Is Busy" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Print Cycle Starts" />
+    <S id="6" t="Printer Is Offline" />
+    <S id="7" t="Printer Leaves Warning" />
+    <S id="8" t="Printer Is Not Busy" />
+    <S id="9" t="Printer Finishes Printing" />
+    <S id="10" t="Print Cycle Completes" />
+    <S id="11" t="Job Update Queue Is Full" />
+    <S id="12" t="Job Update Queue Is Not Full" />
+    <S id="13" t="New Job Allocation Received" />
+    <S id="14" t="Job Allocation Complete" />
+    <S id="15" t="Print Failed" />
+    <S id="16" t="Printer Leaves Fault" />
+    <S id="17" t="Printer Enters Fault" />
+    <S id="18" t="Print Signal Ignored" />
+    <S id="19" t="Job Update Queue Is Empty" />
+    <S id="20" t="Job Update Queue Is Not Empty" />
+    <S id="21" t="New Job Allocation Rendered" />
+    <S id="22" t="Job Allocation Aborted" />
+    <S id="23" t="Low Speed Pack" />
+    <S id="24" t="Job Update Queue Is High" />
+    <S id="25" t="Job Update Queue Is Not High" />
+    <S id="26" t="Job Update Queue Is Low" />
+    <S id="27" t="Job Update Queue Is Not Low" />
+    <S id="28" t="Multi Print Job Is Active" />
+    <S id="29" t="Multi Print Job Not Active" />
+    <S id="30" t="Job Is Active" />
+    <S id="31" t="Job Is Not Active" />
+    <S id="32" t="Low Ribbon Is Active" />
+    <S id="33" t="Low Ribbon Is Not Active" />
+  </StateType>
+  <StateType id="IndependenceEMCoilFailures">
+    <S id="0" t="There is a short circuit to ground fault with the Printhead Actuator circuit.&#xD;&#xD;Please power down the machine and check the Printhead Actuator and printhead connections:&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+    <S id="1" t="There is a overcurrent fault with the Printhead Actuator circuit.&#xD;&#xD;Please power down the machine and check the Printhead Actuator and printhead connections:&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+    <S id="2" t="The Printhead Actuator circuit has suffered a over temperature fault.&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+    <S id="3" t="There is a current limit reached fault with the Printhead Actuator circuit.&#xD;&#xD;Please power down the machine and check/clean the Printhead Actuator and printhead connections:&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+    <S id="4" t="There is a supply voltage fault with the Printhead Actuator circuit.&#xD;&#xD;Please power down the machine and check the Printhead Actuator and printhead connections:&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+    <S id="5" t="There is a open load fault with the Printhead Actuator circuit.&#xD;&#xD;Please power down the machine and check the Printhead Actuator and printhead connections:&#xD;&#xD;If no faults are found, please replace the Printhead Actuator . If the problem persists replace the riser board, and/or the main PCB. " />
+  </StateType>
+  <StateType id="InvalidValid">
+    <S id="0" t="Invalid" />
+    <S id="1" t="Valid" />
+  </StateType>
+  <StateType id="PrintSensorMode">
+    <S id="0" t="Internal" />
+    <S id="1" t="External" />
+  </StateType>
+  <StateType id="ReservoirStateVPP">
+    <S id="0" t="Unknown" />
+    <S id="1" t="Empty" />
+    <S id="2" t="Low" />
+    <S id="3" t="Full" />
+    <S id="4" t="Full" />
+  </StateType>
+  <StateType id="PrintResolutionVPP">
+    <S id="0" t="Full" />
+    <S id="1" t="Half" />
+  </StateType>
+  <StateType id="NumInputConfigVPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="External Print Sensor" />
+    <S id="2" t="External Print Gating" />
+    <S id="3" t="External Error" />
+    <S id="4" t="Clear Print Queue" />
+    <S id="5" t="Line Select Strobe" />
+    <S id="6" t="Line Select 3" />
+    <S id="7" t="Reverse Print Direction" />
+  </StateType>
+  <StateType id="NumOutputConfigVPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Fault" />
+    <S id="3" t="Printer Enters Warning" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Ink Is Low" />
+    <S id="6" t="Printer Is Offline" />
+    <S id="7" t="Printer Leaves Fault" />
+    <S id="8" t="Printer Leaves Warning" />
+    <S id="9" t="Printer Finishes Printing" />
+    <S id="10" t="Ink Is OK" />
+    <S id="11" t="Job Update Queue Is Full" />
+    <S id="12" t="Job Update Queue Is Not Full" />
+    <S id="13" t="New Job Allocation Received" />
+    <S id="14" t="Job Allocation Complete" />
+    <S id="15" t="Print Failed" />
+    <S id="16" t="Print Signal Ignored" />
+    <S id="17" t="Job Update Queue Is Empty" />
+    <S id="18" t="Job Update Queue Is Not Empty" />
+    <S id="19" t="New Job Allocation Rendered" />
+    <S id="20" t="Job Allocation Aborted" />
+    <S id="21" t="Job Update Queue Is High" />
+    <S id="22" t="Job Update Queue Is Not High" />
+    <S id="23" t="Job Update Queue Is Low" />
+    <S id="24" t="Job Update Queue Is Not Low" />
+  </StateType>
+  <StateType id="PrintDensityVPP">
+    <S id="0" t="100%" />
+    <S id="1" t="70%" />
+    <S id="2" t="50%" />
+    <S id="3" t="33%" />
+    <S id="4" t="25%" />
+  </StateType>
+  <StateType id="PrintGatingModeVPP">
+    <S id="0" t="Internal Sensor" />
+    <S id="1" t="External Input" />
+  </StateType>
+  <StateType id="StitchTrackerMode">
+    <S id="0" t="Internal" />
+    <S id="1" t="External" />
+    <S id="2" t="External Image Stitching" />
+    <S id="3" t="Slave Image Stitching" />
+  </StateType>
+  <StateType id="MaintenanceModeVPP">
+    <S id="0" t="Off" />
+    <S id="1" t="Time Based" />
+    <S id="2" t="Purge Based" />
+  </StateType>
+  <StateType id="SensorAB">
+    <S id="0" t="Sensor A" />
+    <S id="1" t="Sensor B" />
+  </StateType>
+  <StateType id="EncoderAB">
+    <S id="0" t="Encoder A" />
+    <S id="1" t="Encoder B" />
+  </StateType>
+  <StateType id="PrintGatingModeWPP">
+    <S id="0" t="None" />
+    <S id="1" t="Internal Sensor" />
+    <S id="2" t="External Sensor" />
+  </StateType>
+  <StateType id="PrintHeadTypeWPP">
+    <S id="0" t="7 dot" />
+    <S id="1" t="16 dot" />
+  </StateType>
+  <StateType id="SpeedInputWPP">
+    <S id="0" t="Internal Sensors" />
+    <S id="1" t="Fixed Speed Printing" />
+    <S id="2" t="External Encoder" />
+  </StateType>
+  <StateType id="LowOK">
+    <S id="0" t="Low" />
+    <S id="1" t="OK" />
+  </StateType>
+  <StateType id="NumInputConfigWPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="External Print Sensor" />
+    <S id="2" t="Inhibit Print" />
+    <S id="3" t="External Print Gating" />
+    <S id="4" t="External Error" />
+    <S id="5" t="Clear Print Queue" />
+    <S id="6" t="Line Select Strobe" />
+    <S id="7" t="Line Select 3" />
+  </StateType>
+  <StateType id="NumOutputConfigWPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Fault" />
+    <S id="3" t="Printer Enters Warning" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Ink Is Low" />
+    <S id="6" t="Printer Is Offline" />
+    <S id="7" t="Printer Leaves Fault" />
+    <S id="8" t="Printer Leaves Warning" />
+    <S id="9" t="Printer Finishes Printing" />
+    <S id="10" t="Ink Is OK" />
+    <S id="11" t="Job Update Queue Is Full" />
+    <S id="12" t="Job Update Queue Is Not Full" />
+    <S id="13" t="New Job Allocation Received" />
+    <S id="14" t="Job Allocation Complete" />
+    <S id="15" t="Print Failed" />
+    <S id="16" t="Print Signal Ignored" />
+    <S id="17" t="Job Update Queue Is Empty" />
+    <S id="18" t="Job Update Queue Is Not Empty" />
+    <S id="19" t="New Job Allocation Rendered" />
+    <S id="20" t="Job Allocation Aborted" />
+    <S id="21" t="Job Update Queue Is High" />
+    <S id="22" t="Job Update Queue Is Not High" />
+    <S id="23" t="Job Update Queue Is Low" />
+    <S id="24" t="Job Update Queue Is Not Low" />
+  </StateType>
+  <StateType id="PrintheadTypeHPP">
+    <S id="0" t="700 Series" />
+    <S id="1" t="800 Series" />
+  </StateType>
+  <StateType id="PrintheadModel700HPP">
+    <S id="0" t="None" />
+    <S id="1" t="707-13" />
+    <S id="2" t="707-20" />
+    <S id="3" t="716-30" />
+    <S id="4" t="716-50" />
+  </StateType>
+  <StateType id="PrintheadModel800HPP">
+    <S id="0" t="None" />
+    <S id="1" t="807" />
+    <S id="2" t="816" />
+  </StateType>
+  <StateType id="PrintheadModelHPP">
+    <S id="0" t="None" />
+    <S id="1" t="807" />
+    <S id="2" t="816" />
+    <S id="3" t="707-13" />
+    <S id="4" t="707-20" />
+    <S id="5" t="716-30" />
+    <S id="6" t="716-50" />
+  </StateType>
+  <StateType id="ValveStatusHPP">
+    <S id="0" t="OK" />
+    <S id="1" t="Open Circuit" />
+    <S id="2" t="Short Circuit" />
+  </StateType>
+  <StateType id="OKLow">
+    <S id="0" t="OK" />
+    <S id="1" t="Low" />
+  </StateType>
+  <StateType id="InkContainerSizesHPP">
+    <S id="0" t="1 Litre" />
+    <S id="1" t="1 Quart" />
+    <S id="2" t="5 Gallon" />
+  </StateType>
+  <StateType id="OverspeedDetectModeHPP">
+    <S id="0" t="Ignore" />
+    <S id="1" t="Raise Warning" />
+    <S id="2" t="Raise Fault" />
+  </StateType>
+  <StateType id="NumInputConfigHPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="External Print Sensor" />
+    <S id="2" t="Inhibit Print" />
+    <S id="3" t="External Error" />
+    <S id="4" t="Clear Print Queue" />
+    <S id="5" t="Line Select Strobe" />
+    <S id="6" t="Line Select 3" />
+  </StateType>
+  <StateType id="NumOutputConfigHPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Fault" />
+    <S id="3" t="Printer Enters Warning" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Ink Is Low" />
+    <S id="6" t="Printer Is Offline" />
+    <S id="7" t="Printer Leaves Fault" />
+    <S id="8" t="Printer Leaves Warning" />
+    <S id="9" t="Printer Finishes Printing" />
+    <S id="10" t="Ink Is OK" />
+    <S id="11" t="Job Update Queue Is Full" />
+    <S id="12" t="Job Update Queue Is Not Full" />
+    <S id="13" t="New Job Allocation Received" />
+    <S id="14" t="Job Allocation Complete" />
+    <S id="15" t="Print Failed" />
+    <S id="16" t="Print Signal Ignored" />
+    <S id="17" t="Job Update Queue Is Empty" />
+    <S id="18" t="Job Update Queue Is Not Empty" />
+    <S id="19" t="New Job Allocation Rendered" />
+    <S id="20" t="Job Allocation Aborted" />
+    <S id="21" t="Job Update Queue Is High" />
+    <S id="22" t="Job Update Queue Is Not High" />
+    <S id="23" t="Job Update Queue Is Low" />
+    <S id="24" t="Job Update Queue Is Not Low" />
+  </StateType>
+  <StateType id="WizardSpeedInputHPP">
+    <S id="0" t="Fixed Speed Printing" />
+    <S id="1" t="External Encoder" />
+  </StateType>
+  <StateType id="NumInputConfigBPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="External Print Sensor" />
+    <S id="2" t="Inhibit Print" />
+    <S id="3" t="External Error" />
+    <S id="4" t="Clear Print Queue" />
+    <S id="5" t="Line Select Strobe" />
+    <S id="6" t="Line Select 0" />
+    <S id="7" t="Line Select 1" />
+    <S id="8" t="Line Select 2" />
+    <S id="9" t="Line Select 3" />
+    <S id="10" t="Reset Image Sequence" />
+    <S id="11" t="Reverse Image Sequence" />
+    <S id="12" t="Purge Printhead" />
+    <S id="13" t="Online" />
+    <S id="14" t="Offline" />
+    <S id="15" t="Select Traversing Direction" />
+  </StateType>
+  <StateType id="NumInputConfigBPP120">
+    <S id="0" t="Not Used" />
+    <S id="1" t="External Print Sensor" />
+    <S id="2" t="Inhibit Print" />
+    <S id="3" t="External Error" />
+    <S id="4" t="Clear Print Queue" />
+    <S id="5" t="Line Select Strobe" />
+    <S id="6" t="Line Select 0" />
+    <S id="7" t="Line Select 1" />
+    <S id="8" t="Line Select 2" />
+    <S id="9" t="Line Select 3" />
+    <S id="10" t="Reset Image Sequence" />
+    <S id="11" t="Reverse Image Sequence" />
+    <S id="12" t="Purge Printhead" />
+    <S id="13" t="Online" />
+    <S id="14" t="Offline" />
+    <S id="15" t="Select Traversing Direction" />
+    <S id="16" t="Block Warming Enable" />
+    <S id="17" t="Open Cap" />
+    <S id="18" t="Close Cap" />
+  </StateType>
+  <StateType id="NumOutputConfigBPP">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Fault" />
+    <S id="3" t="Printer Enters Warning" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Printer Enters Busy" />
+    <S id="6" t="Ink Is Low" />
+    <S id="7" t="Ink Is Out" />
+    <S id="8" t="Printer Is Offline" />
+    <S id="9" t="Printer Leaves Fault" />
+    <S id="10" t="Printer Leaves Warning" />
+    <S id="11" t="Printer Finishes Printing" />
+    <S id="12" t="Printer Leaves Busy" />
+    <S id="13" t="Ink Is Not Low" />
+    <S id="14" t="Ink Is Not Out" />
+    <S id="15" t="Job Update Queue Is Full" />
+    <S id="16" t="Job Update Queue Is Not Full" />
+    <S id="17" t="New Job Allocation Received" />
+    <S id="18" t="Job Allocation Complete" />
+    <S id="19" t="Print Failed" />
+    <S id="20" t="Print Signal Ignored" />
+    <S id="21" t="Job Update Queue Is Empty" />
+    <S id="22" t="Job Update Queue Is Not Empty" />
+    <S id="23" t="New Job Allocation Rendered" />
+    <S id="24" t="Job Allocation Aborted" />
+    <S id="25" t="Job Update Queue Is High" />
+    <S id="26" t="Job Update Queue Is Not High" />
+    <S id="27" t="Job Update Queue Is Low" />
+    <S id="28" t="Job Update Queue Is Not Low" />
+  </StateType>
+  <StateType id="NumOutputConfigBPP120">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Printer Is Online" />
+    <S id="2" t="Printer Enters Fault" />
+    <S id="3" t="Printer Enters Warning" />
+    <S id="4" t="Printer Starts Printing" />
+    <S id="5" t="Printer Enters Busy" />
+    <S id="6" t="Ink Is Low" />
+    <S id="7" t="Ink Is Out" />
+    <S id="8" t="Printer Is Offline" />
+    <S id="9" t="Printer Leaves Fault" />
+    <S id="10" t="Printer Leaves Warning" />
+    <S id="11" t="Printer Finishes Printing" />
+    <S id="12" t="Printer Leaves Busy" />
+    <S id="13" t="Ink Is Not Low" />
+    <S id="14" t="Ink Is Not Out" />
+    <S id="15" t="Job Update Queue Is Full" />
+    <S id="16" t="Job Update Queue Is Not Full" />
+    <S id="17" t="New Job Allocation Received" />
+    <S id="18" t="Job Allocation Complete" />
+    <S id="19" t="Print Failed" />
+    <S id="20" t="Print Signal Ignored" />
+    <S id="21" t="Job Update Queue Is Empty" />
+    <S id="22" t="Job Update Queue Is Not Empty" />
+    <S id="23" t="New Job Allocation Rendered" />
+    <S id="24" t="Job Allocation Aborted" />
+    <S id="25" t="Job Update Queue Is High" />
+    <S id="26" t="Job Update Queue Is Not High" />
+    <S id="27" t="Job Update Queue Is Low" />
+    <S id="28" t="Job Update Queue Is Not Low" />
+    <S id="29" t="Cartridge Temperature is Low" />
+    <S id="30" t="Cartridge Temperature is Not Low" />
+  </StateType>
+  <StateType id="InkTypeBPP">
+    <S id="0" t="02) Premium Black" />
+    <S id="1" t="01) Universal Black" />
+    <S id="2" t="03) Multi Black" />
+    <S id="3" t="04) Black Sapphire" />
+    <S id="4" t="05) Spot Colour Red" />
+    <S id="5" t="06) Spot Colour Green" />
+    <S id="6" t="07) Spot Colour Blue" />
+    <S id="7" t="08) Non-Porous Black" />
+    <S id="8" t="09) Water Resistant Black" />
+    <S id="9" t="10) Black Solvent-Print Horizontal" />
+    <S id="10" t="11) Black Solvent-Print Vertical" />
+  </StateType>
+  <StateType id="ImageResolutionBPP">
+    <S id="0" t="100% (600 DPI)" />
+    <S id="1" t="75% (450 DPI)" />
+    <S id="2" t="60% (360 DPI)" />
+    <S id="3" t="50% (300 DPI)" />
+    <S id="4" t="40% (240 DPI)" />
+    <S id="5" t="33% (200 DPI)" />
+    <S id="6" t="30% (180 DPI)" />
+    <S id="7" t="25% (150 DPI)" />
+    <S id="8" t="20% (120 DPI)" />
+    <S id="9" t="17% (100 DPI)" />
+    <S id="10" t="13% (75 DPI)" />
+    <S id="11" t="10% (60 DPI)" />
+  </StateType>
+  <StateType id="VerticalResolutionBPP">
+    <S id="0" t="100% (600 DPI All Nozzles)" />
+    <S id="1" t="50% (600 DPI Checkerboard Nozzles)" />
+    <S id="2" t="50% (300 DPI Alternate Nozzles)" />
+    <S id="3" t="50% (300 DPI Left Nozzles Only)" />
+    <S id="4" t="50% (300 DPI Right Nozzles Only)" />
+  </StateType>
+  <StateType id="ImageResolutionBPP120">
+    <S id="0" t="100% (240 DPI)" />
+    <S id="1" t="75% (180 DPI)" />
+    <S id="2" t="50% (120 DPI)" />
+  </StateType>
+  <StateType id="VerticalResolutionBPP120">
+    <S id="0" t="100% (240 DPI All Nozzles)" />
+    <S id="1" t="50%  (240 DPI Checkerboard Nozzles)" />
+    <S id="2" t="50%  (120 DPI Alternate Nozzles)" />
+    <S id="3" t="50%  (120 DPI Left Nozzles Only)" />
+    <S id="4" t="50%  (120 DPI Right Nozzles Only)" />
+  </StateType>
+  <StateType id="PrintSensorSourceBPP">
+    <S id="0" t="None" />
+    <S id="1" t="Sensor connected to Printhead 1" />
+    <S id="2" t="Sensor connected to Printhead 2" />
+    <S id="3" t="Sensor connected to Printhead 3" />
+    <S id="4" t="Sensor connected to Printhead 4" />
+    <S id="5" t="External Product Sensor" />
+  </StateType>
+  <StateType id="SpittingModeBPP">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Timed Purging" />
+    <S id="2" t="Product Detect Purging" />
+  </StateType>
+  <StateType id="NumPrintheadsBPP">
+    <S id="0" t="1" />
+    <S id="1" t="2" />
+    <S id="2" t="3" />
+    <S id="3" t="4" />
+  </StateType>
+  <StateType id="NumPrintheadsBPP120">
+    <S id="0" t="1" />
+    <S id="1" t="2" />
+  </StateType>
+  <StateType id="PrintSensorSourceBPP120">
+    <S id="0" t="None" />
+    <S id="1" t="Sensor connected to Printhead 1" />
+    <S id="2" t="Sensor connected to Printhead 2" />
+    <S id="3" t="External Product Sensor" />
+  </StateType>
+  <StateType id="CartridgeStatusBPP301">
+    <S id="0" t="N/A" />
+    <S id="1" t="Authenticated" />
+    <S id="2" t="Rejected - Ink Expiration Lockout" />
+    <S id="3" t="Rejected - Cartridge Empty" />
+    <S id="4" t="Cartridge Type Not Recognized" />
+    <S id="5" t="Rejected - Ink Type Not Allowed" />
+  </StateType>
+  <StateType id="CPPContinuousMode">
+    <S id="2" t="Off" />
+    <S id="3" t="Distance Mode" />
+    <S id="0" t="SE Mode" />
+    <S id="1" t="Time Mode" />
+  </StateType>
+  <StateType id="CPPShaftEncoderSource">
+    <S id="0" t="Internal" />
+    <S id="1" t="External" />
+    <S id="2" t="Auto Encoder" />
+  </StateType>
+  <StateType id="CPPRemoteSourceAction">
+    <S id="0" t="Repeat Last Value" />
+    <S id="1" t="Stop" />
+  </StateType>
+  <StateType id="CPPShaftEncoderType">
+    <S id="0" t="Non-Quadrature" />
+    <S id="1" t="A then B" />
+    <S id="2" t="B then A" />
+  </StateType>
+  <StateType id="CPPSpecialPrintingMode">
+    <S id="0" t="Off" />
+    <S id="1" t="DIN Printing" />
+    <S id="2" t="Traversing" />
+  </StateType>
+  <StateType id="CPPContinuousPrintMode">
+    <S id="2" t="Off" />
+    <S id="3" t="Distance Mode" />
+    <S id="0" t="SE Mode" />
+    <S id="1" t="Time Mode" />
+  </StateType>
+  <StateType id="CPPPhotocellSource">
+    <S id="0" t="External" />
+    <S id="1" t="None" />
+  </StateType>
+  <StateType id="CPPNozzleType">
+    <S id="0" t="70 Micron" />
+    <S id="1" t="60 Micron" />
+    <S id="2" t="50 Micron (UHS)" />
+    <S id="3" t="40 Micron" />
+  </StateType>
+  <StateType id="CPPConduitLength">
+    <S id="0" t="3m" />
+    <S id="1" t="6m" />
+  </StateType>
+  <StateType id="CPPPrintAcknowledge">
+    <S id="0" t="Off" />
+    <S id="1" t="After Compile" />
+    <S id="2" t="After Print" />
+    <S id="3" t="Both" />
+  </StateType>
+  <StateType id="CPPPrintAcknowledgeDevice">
+    <S id="0" t="RS 232" />
+  </StateType>
+  <StateType id="CPPBaudRate">
+    <S id="0" t="75" />
+    <S id="1" t="110" />
+    <S id="2" t="150" />
+    <S id="3" t="300" />
+    <S id="4" t="600" />
+    <S id="5" t="1200" />
+    <S id="6" t="2400" />
+    <S id="7" t="4800" />
+    <S id="8" t="9600" />
+    <S id="9" t="19200" />
+    <S id="10" t="38400" />
+    <S id="11" t="57600" />
+    <S id="12" t="115200" />
+    <S id="13" t="230400" />
+  </StateType>
+  <StateType id="CPPInkCoreLevel">
+    <S id="0" t="Empty" />
+    <S id="1" t="Low" />
+    <S id="2" t="Middle" />
+    <S id="3" t="High" />
+  </StateType>
+  <StateType id="CPPGutterDetectStatus">
+    <S id="0" t="No Ink in gutter" />
+    <S id="1" t="Ink in gutter" />
+  </StateType>
+  <StateType id="CPPMessageConfiguration">
+    <S id="0" t="Linear Units" />
+    <S id="1" t="Divider Strokes" />
+  </StateType>
+  <StateType id="CPPFontEditorGroup">
+    <S id="0" t="International" />
+    <S id="1" t="Chinese Traditional" />
+    <S id="2" t="Chinese Simplified" />
+    <S id="3" t="Japanese" />
+  </StateType>
+  <StateType id="IntegraGapSensorState">
+    <S id="0" t="Label" />
+    <S id="1" t="Gap" />
+    <S id="2" t="Removed" />
+    <S id="3" t="Fault" />
+    <S id="4" t="Unknown" />
+  </StateType>
+  <StateType id="IntegraProductSensorMode">
+    <S id="0" t="Single Sensor Print and Apply" />
+    <S id="1" t="Sensor 1: Print, Sensor 2: Apply" />
+  </StateType>
+  <StateType id="ApplicatorType">
+    <S id="0" t="Direct Apply" />
+    <S id="1" t="Air Conveyor" />
+    <S id="2" t="Intermittent Print" />
+    <S id="3" t="Telescopic Tamp" />
+    <S id="4" t="Front Of Pack" />
+    <S id="5" t="Adjacent Side" />
+    <S id="6" t="6" />
+    <S id="7" t="7" />
+    <S id="8" t="OEM Applicator 1" />
+    <S id="9" t="OEM Applicator 2" />
+    <S id="10" t="OEM Applicator 3" />
+    <S id="11" t="OEM Applicator 4" />
+    <S id="12" t="12" />
+    <S id="13" t="13" />
+    <S id="14" t="14" />
+    <S id="15" t="APL Test Mode" />
+  </StateType>
+  <StateType id="APLParserErrorIntegra">
+    <S id="0" t="State table already running" />
+    <S id="1" t="Missing state" />
+    <S id="2" t="Unknown event function" />
+    <S id="3" t="Unknown action function" />
+    <S id="4" t="Missing parameter" />
+    <S id="5" t="Wrong parameter type" />
+    <S id="6" t="Unknown event identifier" />
+    <S id="7" t="Invalid file format" />
+    <S id="8" t="Applicator file too large" />
+    <S id="9" t="Invalid Timer" />
+  </StateType>
+  <StateType id="NumOutputConfigILPA">
+    <S id="0" t="Not Used" />
+    <S id="1" t="Machine Is Online" />
+    <S id="2" t="Machine Enters Fault" />
+    <S id="3" t="Machine Enters Warning" />
+    <S id="4" t="Machine Is Busy" />
+    <S id="5" t="Machine Starts Printing" />
+    <S id="6" t="Consumables Are Low" />
+    <S id="7" t="Machine Is Offline" />
+    <S id="8" t="Machine Leaves Fault" />
+    <S id="9" t="Machine Leaves Warning" />
+    <S id="10" t="Machine Is Not Busy" />
+    <S id="11" t="Machine Finishes Printing" />
+    <S id="12" t="Consumables Are Not Low" />
+    <S id="13" t="Reject Product" />
+    <S id="14" t="Print Failed" />
+    <S id="15" t="Print Signal Ignored" />
+    <S id="16" t="Job Update Queue Is Empty" />
+    <S id="17" t="Job Update Queue Is Not Empty" />
+    <S id="18" t="Job Update Queue Is Low" />
+    <S id="19" t="Job Update Queue Is Not Low" />
+    <S id="20" t="Job Update Queue Is High" />
+    <S id="21" t="Job Update Queue Is Not High" />
+    <S id="22" t="Job Update Queue Is Full" />
+    <S id="23" t="Job Update Queue Is Not Full" />
+    <S id="24" t="New Job Allocation Received" />
+    <S id="25" t="Job Allocation Complete" />
+    <S id="26" t="New Job Allocation Rendered" />
+    <S id="27" t="Job Allocation Aborted" />
+    <S id="28" t="Print Data Is Ready" />
+    <S id="29" t="Print Data Is Not Ready" />
+    <S id="30" t="Job Selected" />
+  </StateType>
+  <StateType id="RibbonDriveBitmask">
+    <S id="0" t="No Ribbon Drive" />
+    <S id="1" t="The Ribbon Drive for the Waste motor" />
+    <S id="2" t="The Ribbon Drive for the Supply motor" />
+    <S id="3" t="Both Ribbon Drives" />
+  </StateType>
+  <StateType id="IntegraPrintheadPosition">
+    <S id="0" t="Home" />
+    <S id="1" t="Ready To Print" />
+    <S id="2" t="Print" />
+  </StateType>
+  <StateType id="IntegraGapSensorType">
+    <S id="0" t="Array" />
+    <S id="1" t="Auxiliary" />
+    <S id="2" t="Point" />
+  </StateType>
+  <StateType id="IntegraPrintheadRatio">
+    <S id="0" t="No feedback was measured by the printhead position sensor" />
+    <S id="1" t="Too little feedback was measured by the printhead position sensor" />
+    <S id="2" t="Too much feedback was measured by the printhead position sensor" />
+  </StateType>
+  <StateType id="PrintedImageOrientation">
+    <S id="0" t="0°" />
+    <S id="1" t="90°" />
+  </StateType>
+  <StateType id="IntegraPrintRollerWidth">
+    <S id="0" t="110mm" />
+    <S id="1" t="76mm" />
+    <S id="2" t="55mm" />
+    <S id="3" t="162mm" />
+    <S id="4" t="130mm" />
+    <S id="5" t="Requires Setting" />
+  </StateType>
+  <StateType id="Integra107PHPrintRollerWidth">
+    <S id="0" t="110mm" />
+    <S id="1" t="76mm" />
+    <S id="2" t="55mm" />
+  </StateType>
+  <StateType id="Integra160PHPrintRollerWidth">
+    <S id="0" t="162mm" />
+    <S id="1" t="130mm" />
+  </StateType>
+  <StateType id="GapSensorCalibration">
+    <S id="0" t="The gap sensor requires calibration." />
+    <S id="1" t="Gap sensor calibration failed. This is commonly caused by label stock being present within the gap sensor." />
+    <S id="2" t="The gap sensor is calibrated." />
+  </StateType>
+  <StateType id="IntegraProductSensor2Usage">
+    <S id="0" t="None" />
+    <S id="1" t="Apply Label" />
+    <S id="2" t="Scan Barcode" />
+    <S id="3" t="Applicator Mask Mode" />
+  </StateType>
+  <StateType id="IntegraMachineHand">
+    <S id="0" t="Left" />
+    <S id="1" t="Right" />
+    <S id="2" t="Requires Setting" />
+  </StateType>
+  <StateType id="IntegraTTMachineHand">
+    <S id="0" t="Left" />
+    <S id="1" t="Right" />
+    <S id="2" t="Requires Setting" />
+  </StateType>
+  <StateType id="IntegraFOPMachineHand">
+    <S id="0" t="Left" />
+    <S id="1" t="Right" />
+    <S id="2" t="Requires Setting" />
+  </StateType>
+  <StateType id="IntegraASMachineHand">
+    <S id="0" t="Left" />
+    <S id="1" t="Right" />
+    <S id="2" t="Requires Setting" />
+  </StateType>
+  <StateType id="IntegraTrackingSource">
+    <S id="0" t="External Encoder" />
+    <S id="1" t="Fixed Speed Printing" />
+    <S id="2" t="Automatically Detected" />
+  </StateType>
+  <StateType id="IntegraWizardProductSensorTrigger">
+    <S id="0" t="Auto-detect the Product Sensor" />
+    <S id="1" t="Select the Product Sensor" />
+  </StateType>
+  <StateType id="IntegraWizardBackfeed">
+    <S id="0" t="No Backfeed" />
+    <S id="1" t="Backfeed" />
+  </StateType>
+  <StateType id="IntegraWizardBarcodeScanner">
+    <S id="0" t="No Barcode Scanner" />
+    <S id="1" t="Connected via Serial Comms" />
+    <S id="2" t="Connected via Ethernet" />
+  </StateType>
+  <StateType id="IntegraWizardBarcodeScannerTrigger">
+    <S id="0" t="Automatically" />
+    <S id="1" t="Product Sensor 2" />
+  </StateType>
+  <StateType id="IntegraWizardApplicatorSensorMode">
+    <S id="0" t="Print and Apply on Product Sensor 1" />
+    <S id="1" t="Print on Sensor 1, Apply on Sensor 2" />
+  </StateType>
+  <StateType id="IntegraPrintheadPositionCharacterisation">
+    <S id="0" t="None" />
+    <S id="1" t="Insufficient Range" />
+    <S id="2" t="Good" />
+    <S id="3" t="Too Eccentric" />
+    <S id="4" t="Stall During Calibration" />
+    <S id="5" t="Gradient Out of Range" />
+    <S id="6" t="Incorrect Characterisation" />
+  </StateType>
+  <StateType id="IntegraManualStepperControl">
+    <S id="0" t="None" />
+    <S id="1" t="Enabled" />
+    <S id="2" t="Step" />
+  </StateType>
+  <StateType id="IntegraManualEncoderQA">
+    <S id="0" t="Spin roller a minimum of 10 rotations" />
+    <S id="1" t="Spin roller back to approximate starting point" />
+    <S id="2" t="Align roller with original mark" />
+    <S id="3" t="Pass" />
+    <S id="4" t="Fail" />
+  </StateType>
+  <StateType id="IntegraLabelWebEncoder">
+    <S id="0" t="AS5040" />
+    <S id="1" t="AS5145A" />
+  </StateType>
+  <StateType id="IntegraMachineOrientation">
+    <S id="0" t="Horizontal" />
+    <S id="1" t="Vertical Labelling Down" />
+    <S id="2" t="Vertical Labelling Up" />
+    <S id="3" t="Requires Setting" />
+  </StateType>
+  <StateType id="IntegraDALHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Left" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraDARHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Right" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraFoPRHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Right" />
+    <S id="1" t="Vertical, Feeding Left" />
+  </StateType>
+  <StateType id="IntegraFoPLHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Left" />
+    <S id="1" t="Vertical, Feeding Right" />
+  </StateType>
+  <StateType id="IntegraTTLHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Left" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraTTRHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Right" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraASLHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Left" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraASRHMachineOrientation">
+    <S id="0" t="Horizontal, Feeding Right" />
+    <S id="1" t="Vertical, Feeding Down" />
+    <S id="2" t="Vertical, Feeding Up" />
+  </StateType>
+  <StateType id="IntegraPrintheadType">
+    <S id="0" t="Unknown" />
+    <S id="1" t="107mm Thermal" />
+    <S id="2" t="53mm Thermal" />
+    <S id="3" t="160mm Thermal" />
+  </StateType>
+  <StateType id="IntegraLabelStock">
+    <S id="0" t="Blank Labels Only" />
+    <S id="1" t="Some Preprinted Labels" />
+  </StateType>
+  <StateType id="IntegraThermalPrintheadType">
+    <S id="0" t="0" />
+    <S id="1" t="1" />
+    <S id="2" t="2" />
+  </StateType>
+  <StateType id="IntegraLabelFinish">
+    <S id="0" t="Rough" />
+    <S id="1" t="Standard" />
+    <S id="2" t="Smooth" />
+  </StateType>
+  <StateType id="IntegraSafeMode">
+    <S id="0" t="There is a fault with the connection to the printhead.&#xD;&#xD;Please power down the machine and check:&#xD;&#xD;1. The printhead cables are connected to the printhead.&#xD;2. The printhead cables are not damaged.&#xD;3. The printhead cables are connected to the main PCB.&#xD;&#xD;If no faults are found, please replace the printhead. If the problem persists replace the cable assembly, and/or the main PCB. " />
+    <S id="1" t="A fault has been detected on the main PCB with the connection to the printhead.&#xD;&#xD;Please power down the machine and replace the main PCB. " />
+  </StateType>
+  <StateType id="IntegraProfileContent">
+    <S id="0" t="Standard" />
+    <S id="1" t="Ribbon Actual" />
+    <S id="2" t="Ribbon Error" />
+  </StateType>
+  <StateType id="CLARiTYFileType">
+    <S id="0" t="Unknown" />
+    <S id="1" t="Job File" />
+    <S id="2" t="Job Data File" />
+    <S id="3" t="Bitmap Graphic" />
+    <S id="4" t="Font File" />
+    <S id="5" t="Language File" />
+    <S id="6" t="Log File" />
+    <S id="10" t="Template Job File" />
+    <S id="11" t="Comma Separated File" />
+    <S id="12" t="Encoder Profile File" />
+    <S id="13" t="Script File" />
+    <S id="14" t="Restore Point" />
+    <S id="15" t="Bitmap Font File" />
+    <S id="16" t="Scanner Config File" />
+    <S id="17" t="APL File" />
+    <S id="18" t="iAssure Bitmap File" />
+    <S id="19" t="iAssure Error Bitmask File" />
+    <S id="20" t="iAssure Text File" />
+  </StateType>
+  <StateType id="DateLanguage">
+    <S id="0" t="Arabic - Algeria" />
+    <S id="1" t="Arabic - Bahrain" />
+    <S id="2" t="Arabic - Egypt" />
+    <S id="3" t="Arabic - Iraq" />
+    <S id="4" t="Arabic - Jordan" />
+    <S id="5" t="Arabic - Kuwait" />
+    <S id="6" t="Arabic - Lebanon" />
+    <S id="7" t="Arabic - Lybia" />
+    <S id="8" t="Arabic - Morocco" />
+    <S id="9" t="Arabic - Oman" />
+    <S id="10" t="Arabic - Qatar" />
+    <S id="11" t="Arabic - Saudi Arabia" />
+    <S id="12" t="Arabic - Syria" />
+    <S id="13" t="Arabic - Tunisia" />
+    <S id="14" t="Arabic - UAE" />
+    <S id="15" t="Arabic - Yeman" />
+    <S id="16" t="Bulgarian" />
+    <S id="17" t="Chinese - Simplified" />
+    <S id="18" t="Chinese - Traditional" />
+    <S id="19" t="Croatian" />
+    <S id="20" t="Czech" />
+    <S id="21" t="Danish" />
+    <S id="22" t="Dutch" />
+    <S id="23" t="English" />
+    <S id="24" t="Farsi" />
+    <S id="25" t="Finnish" />
+    <S id="26" t="French" />
+    <S id="27" t="German" />
+    <S id="28" t="Greek" />
+    <S id="29" t="Hebrew" />
+    <S id="30" t="Hindi" />
+    <S id="31" t="Hungarian" />
+    <S id="32" t="Indonesian" />
+    <S id="33" t="Italian" />
+    <S id="34" t="Japanese" />
+    <S id="35" t="Korean" />
+    <S id="36" t="Malay - Brunei" />
+    <S id="37" t="Malay - Malaysia" />
+    <S id="38" t="Norwegian" />
+    <S id="39" t="Polish" />
+    <S id="40" t="Portuguese" />
+    <S id="41" t="Romanian" />
+    <S id="42" t="Russian" />
+    <S id="43" t="Slovak" />
+    <S id="44" t="Spanish" />
+    <S id="45" t="Swedish" />
+    <S id="46" t="Thai" />
+    <S id="47" t="Turkish" />
+    <S id="48" t="Urdu" />
+    <S id="49" t="Vietnamese" />
+  </StateType>
+  <StateType id="BarcodeOverrunsImageBounds">
+    <S id="1" t="Right edge overrun" />
+    <S id="2" t="Bottom edge overrun" />
+    <S id="3" t="Left edge overrun" />
+    <S id="4" t="Top edge overrun" />
+  </StateType>
+  <StateType id="OffOn">
+    <S id="0" t="Off" />
+    <S id="1" t="On" />
+  </StateType>
+  <StateType id="OnOff">
+    <S id="0" t="On" />
+    <S id="1" t="Off" />
+  </StateType>
+  <StateType id="OpenClosed">
+    <S id="0" t="Open" />
+    <S id="1" t="Closed" />
+  </StateType>
+  <StateType id="NoYes">
+    <S id="0" t="No" />
+    <S id="1" t="Yes" />
+  </StateType>
+  <StateType id="CPPEdgeType">
+    <S id="0" t="External Rising" />
+    <S id="1" t="External Falling" />
+  </StateType>
+  <StateType id="StateType_CPPAttached">
+    <S id="0" t="False" />
+    <S id="1" t="True" />
+    <S id="2" t="Undefined" />
+  </StateType>
+  <StateType id="LaserBeamSource">
+    <S id="0" t="Pilot Laser" />
+    <S id="1" t="Marking Laser" />
+  </StateType>
+  <StateType id="CPPLineSetupTriggerMode">
+    <S id="0" t="External Rising" />
+    <S id="1" t="External Falling" />
+    <S id="2" t="Internal Once" />
+    <S id="3" t="Internal Continuous" />
+  </StateType>
+  <StateType id="YesNo">
+    <S id="0" t="Yes" />
+    <S id="1" t="No" />
+  </StateType>
+  <StateType id="ValveTestType">
+    <S id="0" t="Open/Close" />
+    <S id="1" t="Continuity" />
+  </StateType>
+  <StateType id="ValveIDs">
+    <S id="0" t="Head Feed" />
+    <S id="1" t="Head Purge" />
+    <S id="2" t="Head Flush" />
+    <S id="3" t="Flush-pump Vacuum" />
+    <S id="4" t="Flush-pump Pressure" />
+    <S id="5" t="Ink Add" />
+    <S id="6" t="Makeup Add" />
+    <S id="7" t="Gutter" />
+    <S id="8" t="Jet Pump 1" />
+    <S id="9" t="Jet Pump 2" />
+    <S id="10" t="Solvent Recovery" />
+    <S id="11" t="Ink Commissioning" />
+  </StateType>
+  <StateType id="PasswordSystem">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Normal" />
+    <S id="2" t="Advanced" />
+  </StateType>
+  <StateType id="AdvPasswordType">
+    <S id="0" t="Alphanumeric" />
+    <S id="1" t="Alpha Only" />
+    <S id="2" t="Numeric Only" />
+  </StateType>
+  <StateType id="EncoderMode">
+    <S id="0" t="Encoder" />
+    <S id="1" t="Fixed Speed" />
+  </StateType>
+  <StateType id="SensorLogic">
+    <S id="1" t="Negative Edge Trigger" />
+    <S id="0" t="Positive Edge Trigger" />
+  </StateType>
+  <StateType id="ConnectionState">
+    <S id="0" t="No" />
+    <S id="1" t="Connecting" />
+    <S id="2" t="Yes" />
+  </StateType>
+  <StateType id="BackwardsForwards">
+    <S id="0" t="Backwards" />
+    <S id="1" t="Forwards" />
+  </StateType>
+  <StateType id="Direction">
+    <S id="0" t="Left to right" />
+    <S id="1" t="Right to left" />
+  </StateType>
+  <StateType id="OverallState">
+    <S id="0" t="SHUT DOWN" />
+    <S id="1" t="STARTING UP" />
+    <S id="2" t="SHUTTING DOWN" />
+    <S id="3" t="RUNNING" />
+    <S id="4" t="OFFLINE" />
+  </StateType>
+  <StateType id="ErrorState">
+    <S id="0" t="NONE" />
+    <S id="1" t="WARNING" />
+    <S id="2" t="FAULT" />
+  </StateType>
+  <StateType id="Usage">
+    <S id="0" t="None" />
+    <S id="1" t="Text Communications" />
+    <S id="2" t="CLARiTY" />
+    <S id="3" t="ZPL emulation" />
+    <S id="4" t="Transmitted Field" />
+    <S id="5" t="CimComms" />
+  </StateType>
+  <StateType id="LimitedUsage">
+    <S id="0" t="None" />
+    <S id="1" t="CLARiTY" />
+    <S id="2" t="CimComms" />
+  </StateType>
+  <StateType id="SATOUsage">
+    <S id="0" t="None" />
+    <S id="1" t="Text Communications" />
+    <S id="2" t="CLARiTY" />
+    <S id="3" t="ZPL emulation" />
+    <S id="4" t="SATO emulation" />
+    <S id="5" t="Transmitted Field" />
+    <S id="6" t="CimComms" />
+  </StateType>
+  <StateType id="NoEmulationUsage">
+    <S id="0" t="None" />
+    <S id="1" t="Text Communications" />
+    <S id="2" t="CLARiTY" />
+    <S id="3" t="Transmitted Field" />
+    <S id="4" t="CimComms" />
+  </StateType>
+  <StateType id="ScannerUsage">
+    <S id="0" t="None" />
+    <S id="1" t="Text Communications" />
+    <S id="2" t="CLARiSUITE" />
+    <S id="3" t="ZPL emulation" />
+    <S id="4" t="SATO emulation" />
+    <S id="5" t="Transmitted Field" />
+    <S id="6" t="Barcode Scanner" />
+    <S id="7" t="CimComms" />
+  </StateType>
+  <StateType id="FlowControl">
+    <S id="0" t="None" />
+    <S id="1" t="Software" />
+    <S id="2" t="Hardware" />
+  </StateType>
+  <StateType id="BaudRate">
+    <S id="0" t="110" />
+    <S id="1" t="300" />
+    <S id="2" t="600" />
+    <S id="3" t="1200" />
+    <S id="4" t="2400" />
+    <S id="5" t="4800" />
+    <S id="6" t="9600" />
+    <S id="7" t="14400" />
+    <S id="8" t="19200" />
+    <S id="9" t="38400" />
+    <S id="10" t="56000" />
+    <S id="11" t="57600" />
+    <S id="12" t="115200" />
+    <S id="13" t="128000" />
+    <S id="14" t="256000" />
+  </StateType>
+  <StateType id="DataBits">
+    <S id="0" t="6" />
+    <S id="1" t="7" />
+    <S id="2" t="8" />
+  </StateType>
+  <StateType id="StopBits">
+    <S id="0" t="1" />
+    <S id="1" t="2" />
+  </StateType>
+  <StateType id="Parity">
+    <S id="0" t="None" />
+    <S id="1" t="Odd" />
+    <S id="2" t="Even" />
+  </StateType>
+  <StateType id="PrintOrientation">
+    <S id="0" t="0°" />
+    <S id="1" t="180°" />
+  </StateType>
+  <StateType id="NetworkState">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Not Connected" />
+    <S id="2" t="Waiting For Connect" />
+    <S id="3" t="Ready" />
+    <S id="4" t="Active" />
+  </StateType>
+  <StateType id="DatabaseLocation">
+    <S id="0" t="Local" />
+    <S id="1" t="Remote" />
+  </StateType>
+  <StateType id="JobSelectMode">
+    <S id="0" t="Product Code" />
+    <S id="1" t="Tiered" />
+  </StateType>
+  <StateType id="CommsStatus">
+    <S id="0" t="Job List" />
+    <S id="1" t="Contacting Host" />
+    <S id="2" t="Querying Database" />
+    <S id="3" t="Requesting Job List" />
+  </StateType>
+  <StateType id="FileRequestStatusType">
+    <S id="0" t="Job File Request Aborted" />
+    <S id="1" t="Requesting Job File" />
+    <S id="2" t="Receiving File" />
+    <S id="3" t="Requesting Dependant Files" />
+    <S id="4" t="File Not Found" />
+    <S id="5" t="Complete" />
+    <S id="6" t="Dependant File Not Found" />
+    <S id="7" t="Insufficient Free Space to Store File" />
+    <S id="8" t="Request Failed" />
+    <S id="9" t="File Transfer Failed, Retrying" />
+  </StateType>
+  <StateType id="DateOffsetUnits">
+    <S id="0" t="Days" />
+    <S id="1" t="Months" />
+    <S id="2" t="Years" />
+  </StateType>
+  <StateType id="DateType">
+    <S id="0" t="Manufactured Date" />
+    <S id="1" t="Sell By Date" />
+    <S id="2" t="Best Before Date" />
+  </StateType>
+  <StateType id="DatePrefixText">
+    <S id="0" t="NONE" />
+    <S id="1" t="D.O.M." />
+    <S id="2" t="MAN" />
+    <S id="3" t="MADE" />
+    <S id="4" t="MADE ON" />
+    <S id="5" t="PROD" />
+    <S id="6" t="DISPLAY UNTIL" />
+    <S id="7" t="SELL BY" />
+    <S id="8" t="BEST BY" />
+    <S id="9" t="BEST IF USED BEFORE" />
+    <S id="10" t="BEST BEFORE" />
+    <S id="11" t="BB" />
+    <S id="12" t="BEST BEFORE END" />
+    <S id="13" t="BBE" />
+    <S id="14" t="EAT BY" />
+    <S id="15" t="EXP" />
+    <S id="16" t="USE BY" />
+  </StateType>
+  <StateType id="CounterType">
+    <S id="0" t="Numeric" />
+    <S id="1" t="Upper Case Alphabetic" />
+    <S id="2" t="Lower Case Alphabetic" />
+  </StateType>
+  <StateType id="CounterStartValueType">
+    <S id="0" t="Default Value" />
+    <S id="1" t="Last Value" />
+    <S id="2" t="Prompt for Value" />
+  </StateType>
+  <StateType id="CounterPromptWith">
+    <S id="0" t="Blank Value" />
+    <S id="1" t="Current Value" />
+    <S id="2" t="Start Value" />
+  </StateType>
+  <StateType id="CounterPaddingType">
+    <S id="0" t="None" />
+    <S id="1" t="Space" />
+    <S id="2" t="Leading character" />
+  </StateType>
+  <StateType id="CounterResetSource">
+    <S id="0" t="None" />
+    <S id="1" t="External" />
+  </StateType>
+  <StateType id="CharacterWidth">
+    <S id="0" t="Single" />
+    <S id="1" t="Double" />
+    <S id="2" t="Triple" />
+  </StateType>
+  <StateType id="BRJobState">
+    <S id="0" t="Idle" />
+    <S id="1" t="Backing Up Job..." />
+    <S id="2" t="Restoring Job..." />
+    <S id="3" t="Backup of Job completed successfully." />
+    <S id="4" t="Restore of Job completed successfully." />
+    <S id="5" t="Backup of Job failed." />
+    <S id="6" t="Restore of Job failed." />
+  </StateType>
+  <StateType id="TriggerMode">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Transmit on Job Select/Update" />
+    <S id="2" t="Transmit on Print" />
+  </StateType>
+  <StateType id="CharacterSet">
+    <S id="0" t="ASCII" />
+    <S id="1" t="UTF8" />
+    <S id="2" t="UNICODE" />
+  </StateType>
+  <StateType id="ZPLState2">
+    <S id="0" t="Opening Port" />
+    <S id="1" t="Failed to Open Port" />
+    <S id="2" t="Disabled" />
+    <S id="3" t="Ready" />
+    <S id="4" t="Active" />
+    <S id="5" t="Selecting Job" />
+    <S id="6" t="Parser Data Error" />
+  </StateType>
+  <StateType id="SATOState">
+    <S id="0" t="Opening Port" />
+    <S id="1" t="Failed to Open Port" />
+    <S id="2" t="Disabled" />
+    <S id="3" t="Ready to Receive" />
+    <S id="4" t="Opening Transmit Port" />
+    <S id="5" t="Failed to Open Transmit Port" />
+    <S id="6" t="Ready" />
+    <S id="7" t="Active" />
+    <S id="8" t="Selecting Job" />
+    <S id="9" t="Parser Data Error" />
+  </StateType>
+  <StateType id="ScannerState">
+    <S id="0" t="Opening Port" />
+    <S id="1" t="Failed to Open Port" />
+    <S id="2" t="Disabled" />
+    <S id="3" t="Ready to Receive" />
+    <S id="4" t="Opening Transmit Port" />
+    <S id="5" t="Failed to Open Transmit Port" />
+    <S id="6" t="Ready" />
+    <S id="7" t="Active" />
+    <S id="8" t="Parser Data Error" />
+  </StateType>
+  <StateType id="ZTCState">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Reading protocol definition" />
+    <S id="2" t="Protocol Definition Error" />
+    <S id="3" t="Not Connected" />
+    <S id="4" t="Waiting For Connect" />
+    <S id="5" t="Communication stopped" />
+    <S id="6" t="Failed to open port" />
+    <S id="7" t="Ready" />
+    <S id="8" t="Active" />
+    <S id="9" t="Protocol Error" />
+  </StateType>
+  <StateType id="LineSelectMode">
+    <S id="0" t="Communications" />
+    <S id="1" t="Binary Inputs" />
+    <S id="2" t="Binary Hot Bit Inputs" />
+  </StateType>
+  <StateType id="MasterSlaveLevel">
+    <S id="1" t="Group Job Select" />
+    <S id="2" t="Group Control" />
+  </StateType>
+  <StateType id="SlaveConnectionState">
+    <S id="0" t="Absent" />
+    <S id="1" t="Connecting" />
+    <S id="2" t="Active" />
+  </StateType>
+  <StateType id="MSSynchronisationState">
+    <S id="0" t="Waiting for Connection" />
+    <S id="1" t="Updating Parameters" />
+    <S id="2" t="Updating Consumables" />
+    <S id="3" t="Updating User Interface" />
+    <S id="4" t="Synchronising Clocks" />
+    <S id="5" t="Clearing Image Update Queue" />
+    <S id="6" t="Checking Database" />
+    <S id="7" t="Deleting Files" />
+    <S id="8" t="Sending Files" />
+    <S id="9" t="Performing Operations" />
+    <S id="10" t="Checking Image Update Queue" />
+    <S id="11" t="Selecting Jobs" />
+    <S id="12" t="Setting State" />
+    <S id="13" t="Complete" />
+  </StateType>
+  <StateType id="PowerSavingMode">
+    <S id="0" t="None" />
+    <S id="1" t="Minimal" />
+    <S id="2" t="High" />
+    <S id="3" t="Full" />
+  </StateType>
+  <StateType id="CloneProgress">
+    <S id="0" t="Cloning" />
+    <S id="1" t="Checking space requirements" />
+    <S id="2" t="Preparing to Clone" />
+    <S id="3" t="Cloning printer settings" />
+    <S id="4" t="Cloning database" />
+  </StateType>
+  <StateType id="RestoreProgress">
+    <S id="0" t="Restoring" />
+    <S id="1" t="Checking space requirements" />
+    <S id="2" t="Clearing database" />
+    <S id="3" t="Preparing to Restore" />
+    <S id="4" t="Waiting for Slaves to Reconnect" />
+    <S id="5" t="Restoring database" />
+    <S id="6" t="Restoring printer settings" />
+  </StateType>
+  <StateType id="RestoreStatus">
+    <S id="0" t="OK" />
+    <S id="1" t="CLARiTY printer clone file is invalid." />
+    <S id="2" t="Not enough space to restore database." />
+    <S id="3" t="File not found." />
+    <S id="4" t="USB Device full." />
+  </StateType>
+  <StateType id="CimCommsEmulation">
+    <S id="0" t="Smartdate" />
+    <S id="1" t="CimJet 2000 MK1" />
+    <S id="2" t="CimPak 2000" />
+    <S id="3" t="CimJet 300" />
+    <S id="4" t="CimJet 300 MK2 8 dot" />
+    <S id="5" t="CimJet 300 MK2 12 dot" />
+    <S id="6" t="Smartdate 2/3" />
+    <S id="7" t="5000" />
+    <S id="8" t="CimJet 2000 MK2" />
+  </StateType>
+  <StateType id="CimCommsBarcodeSizing">
+    <S id="0" t="Favour Smaller Barcodes" />
+    <S id="1" t="Balanced" />
+    <S id="2" t="Favour Larger Barcodes" />
+  </StateType>
+  <StateType id="CimCommsPrintMode">
+    <S id="0" t="Download Only" />
+    <S id="1" t="Download &amp; Select" />
+    <S id="2" t="Download, Select &amp; Delete after use" />
+    <S id="3" t="Select Only (don't use Database)" />
+  </StateType>
+  <StateType id="ZPLPrintMode">
+    <S id="0" t="Download Only" />
+    <S id="1" t="Download &amp; Select" />
+    <S id="2" t="Download, Select &amp; Delete after use" />
+    <S id="3" t="Select Only (don't use Database)" />
+  </StateType>
+  <StateType id="ZPLPrintLimitMode">
+    <S id="0" t="Unlimited Prints" />
+    <S id="1" t="Use ZPL supplied print limit" />
+  </StateType>
+  <StateType id="ZPLEmulationResolution">
+    <S id="0" t="203 dpi" />
+    <S id="1" t="300 dpi" />
+    <S id="2" t="600 dpi" />
+  </StateType>
+  <StateType id="ZPLBarcodeSizing">
+    <S id="0" t="Favour Smaller Barcodes" />
+    <S id="1" t="Balanced" />
+    <S id="2" t="Favour Larger Barcodes" />
+  </StateType>
+  <StateType id="SATOProtocol">
+    <S id="0" t="None" />
+    <S id="1" t="Status 3" />
+    <S id="2" t="Status 4" />
+  </StateType>
+  <StateType id="ZPLOption">
+    <S id="0" t="Use Emulation Value" />
+    <S id="1" t="Use Printer Value" />
+  </StateType>
+  <StateType id="SATOUseCommsValue">
+    <S id="0" t="Use Emulation Value" />
+    <S id="1" t="Use Printer Value" />
+  </StateType>
+  <StateType id="ZPLResolutionScaleFactor">
+    <S id="0" t="Full Resolution" />
+    <S id="1" t="Half Resolution" />
+  </StateType>
+  <StateType id="EmulationDimentionMode">
+    <S id="0" t="Use Downloaded Image Dimension" />
+    <S id="1" t="Use Configured Image Dimension" />
+  </StateType>
+  <StateType id="ZPLQueueMode">
+    <S id="0" t="Normal" />
+    <S id="1" t="Threshold" />
+  </StateType>
+  <StateType id="CPPLineSetupMovement">
+    <S id="0" t="RightToLeft" />
+    <S id="1" t="LeftToRight" />
+    <S id="2" t="Static" />
+  </StateType>
+  <StateType id="CPPLineSetupProductSide">
+    <S id="0" t="Top" />
+    <S id="1" t="Bottom" />
+    <S id="2" t="Front" />
+    <S id="3" t="Back" />
+    <S id="4" t="Left" />
+    <S id="5" t="Right" />
+  </StateType>
+  <StateType id="CPPLineSetupLaserPosition">
+    <S id="0" t=" " />
+    <S id="1" t=" " />
+    <S id="2" t=" " />
+    <S id="3" t=" " />
+  </StateType>
+  <StateType id="CPPLineSetupJobOrientation">
+    <S id="0" t=" " />
+    <S id="1" t=" " />
+    <S id="2" t=" " />
+    <S id="3" t=" " />
+  </StateType>
+  <StateType id="CPPConfigurationTriggerSource">
+    <S id="0" t="auto" />
+    <S id="1" t="trigger 1 raise" />
+    <S id="2" t="trigger 1 fall" />
+    <S id="3" t="trigger 2 raise" />
+    <S id="4" t="trigger 2 fall" />
+    <S id="5" t="trigger 3 raise" />
+    <S id="6" t="trigger 3 fall" />
+    <S id="7" t="program" />
+    <S id="8" t="none" />
+  </StateType>
+  <StateType id="CPPConfigurationMOTFType">
+    <S id="0" t="No Product Movement" />
+    <S id="1" t="Fixed Speed" />
+    <S id="2" t="Encoder" />
+  </StateType>
+  <StateType id="CPPConfigurationMOTFDirection">
+    <S id="0" t="left" />
+    <S id="1" t="right" />
+    <S id="2" t="none" />
+  </StateType>
+  <StateType id="SATOPrintMode">
+    <S id="0" t="Download Only" />
+    <S id="1" t="Download &amp; Select" />
+    <S id="2" t="Download, Select &amp; Delete after use" />
+    <S id="3" t="Select Only (don't use Database)" />
+  </StateType>
+  <StateType id="SATOPrintLimitMode">
+    <S id="0" t="Unlimited Prints" />
+    <S id="1" t="Use SATO supplied print limit" />
+  </StateType>
+  <StateType id="SATOEmulationResolution">
+    <S id="0" t="203 dpi" />
+    <S id="1" t="300 dpi" />
+    <S id="2" t="600 dpi" />
+  </StateType>
+  <StateType id="SATOStatusReplyMode">
+    <S id="0" t="ENQ" />
+    <S id="1" t="Cycle" />
+  </StateType>
+  <StateType id="SATOProtocolCommandCodes">
+    <S id="0" t="Standard" />
+    <S id="1" t="Alternate" />
+  </StateType>
+  <StateType id="SATOBarcodeSizing">
+    <S id="0" t="Favour Smaller Barcodes" />
+    <S id="1" t="Balanced" />
+    <S id="2" t="Favour Larger Barcodes" />
+  </StateType>
+  <StateType id="SATOFontSpaceDefault">
+    <S id="0" t="Fixed" />
+    <S id="1" t="Variable" />
+  </StateType>
+  <StateType id="SATOFontCodePage">
+    <S id="0" t="Code Page 858 (default)" />
+    <S id="1" t="Code Page 737" />
+    <S id="2" t="Code Page 850" />
+    <S id="3" t="Code Page 852" />
+    <S id="4" t="Code Page 855" />
+    <S id="5" t="Code Page 857" />
+    <S id="6" t="Code Page 862" />
+    <S id="7" t="Code Page 864" />
+    <S id="8" t="Code Page 866" />
+    <S id="9" t="Code Page 869" />
+    <S id="10" t="Code Page 874" />
+    <S id="11" t="Code Page 1250" />
+    <S id="12" t="Code Page 1251" />
+    <S id="13" t="Code Page 1252" />
+    <S id="14" t="Code Page 1253" />
+    <S id="15" t="Code Page 1254" />
+    <S id="16" t="Code Page 1255" />
+    <S id="17" t="Code Page 1256" />
+    <S id="18" t="Code Page 1257" />
+    <S id="19" t="Code Page 88591" />
+    <S id="20" t="Code Page 88592" />
+    <S id="21" t="Code Page 88599" />
+    <S id="22" t="UTF8 Encoding" />
+  </StateType>
+  <StateType id="ScannerProtocol">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Enabled - Receive" />
+    <S id="2" t="Enabled - Transmit" />
+  </StateType>
+  <StateType id="ScannerEnabledType">
+    <S id="0" t="Disabled" />
+    <S id="1" t="RS232" />
+    <S id="2" t="TCP/IP" />
+  </StateType>
+  <StateType id="ScannerDelayType">
+    <S id="0" t="Time in ms" />
+    <S id="1" t="Distance in mm" />
+  </StateType>
+  <StateType id="ScanningMode">
+    <S id="0" t="Scan All Barcodes" />
+    <S id="1" t="Scan First Barcode" />
+    <S id="2" t="Scan Last Barcode" />
+  </StateType>
+  <StateType id="CLARiTYLoggingState">
+    <S id="0" t="None" />
+    <S id="1" t="Normal" />
+    <S id="2" t="Advanced" />
+  </StateType>
+  <StateType id="MachineEvents">
+    <S id="0" t="CLARiTY started" />
+    <S id="1" t="CLARiTY exited" />
+    <S id="2" t="Power Failure detected" />
+    <S id="3" t="Fault raised" />
+    <S id="4" t="Fault cleared" />
+    <S id="5" t="Warning raised" />
+    <S id="6" t="Warning cleared" />
+    <S id="7" t="Parameters downloaded" />
+    <S id="8" t="CLARiTY update started" />
+    <S id="9" t="Missing Log Entries" />
+    <S id="10" t="Corrupt Log Entry" />
+  </StateType>
+  <StateType id="JobEvents">
+    <S id="0" t="Job Changed" />
+    <S id="1" t="Job Data Updated" />
+  </StateType>
+  <StateType id="UserEvents">
+    <S id="0" t="Log on successful" />
+    <S id="1" t="Log on failed" />
+    <S id="2" t="Log out" />
+    <S id="3" t="Parameter change" />
+    <S id="4" t="Job Selected" />
+    <S id="5" t="Online pressed" />
+    <S id="6" t="Offline pressed" />
+    <S id="7" t="Startup pressed" />
+    <S id="8" t="Shutdown pressed" />
+    <S id="9" t="CLARiTY Clone restored" />
+    <S id="10" t="CLARiTY Archive restored" />
+    <S id="11" t="CLARiTY Update started" />
+    <S id="12" t="Job file restored" />
+    <S id="13" t="Job file deleted" />
+    <S id="14" t="CLARiTY Data file installed" />
+    <S id="15" t="Test print pressed" />
+    <S id="16" t="Warning cleared by user" />
+    <S id="17" t="Fault cleared by user" />
+    <S id="18" t="Job edited by user" />
+    <S id="19" t="Pack Code Check Success" />
+    <S id="20" t="Pack Code Check Fail" />
+  </StateType>
+  <StateType id="CLARiTYLogTagType">
+    <S id="0" t="Software Part Number" />
+    <S id="1" t="Fault" />
+    <S id="2" t="Warning" />
+    <S id="3" t="Job" />
+    <S id="4" t="Field" />
+    <S id="5" t="Value" />
+    <S id="6" t="Parameter" />
+    <S id="7" t="Old Value" />
+    <S id="8" t="New Value" />
+    <S id="9" t="CLARiTY State" />
+    <S id="10" t="File" />
+    <S id="11" t="PCB Serial Number" />
+    <S id="12" t="PCB Revision" />
+    <S id="13" t="Parameter Type" />
+    <S id="14" t="Detected Packaging Code" />
+    <S id="15" t="Required Packaging Code" />
+  </StateType>
+  <StateType id="BRLogState">
+    <S id="0" t="Idle" />
+    <S id="1" t="Backing Up Event Log..." />
+    <S id="2" t="Restoring Event Log..." />
+    <S id="3" t="Backup of Event Log completed successfully." />
+    <S id="4" t="Restore of Event Log completed successfully." />
+    <S id="5" t="Backup of Event Log failed." />
+    <S id="6" t="Restore of Event Log failed." />
+  </StateType>
+  <StateType id="BRPALogState">
+    <S id="0" t="Idle" />
+    <S id="1" t="Backing Up Production Audit Log..." />
+    <S id="2" t="Restoring Production Audit Log..." />
+    <S id="3" t="Backup of Production Audit Log completed successfully." />
+    <S id="4" t="Restore of Production Audit Log completed successfully." />
+    <S id="5" t="Backup of Production Audit Log failed." />
+    <S id="6" t="Restore of Production Audit Log failed." />
+  </StateType>
+  <StateType id="ZTCJobSelectionMode">
+    <S id="0" t="Normal" />
+    <S id="1" t="Selection Per Print" />
+  </StateType>
+  <StateType id="ActiveState">
+    <S id="0" t="Active Low" />
+    <S id="1" t="Active High" />
+  </StateType>
+  <StateType id="MeasurementUnits">
+    <S id="0" t="Metric" />
+    <S id="1" t="Inches" />
+  </StateType>
+  <StateType id="TouchToEdit">
+    <S id="0" t="Disable" />
+    <S id="1" t="Enable" />
+  </StateType>
+  <StateType id="MSInhibitState">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Label Odd's" />
+    <S id="2" t="Label Even's" />
+    <S id="3" t="Label All" />
+    <S id="4" t="Label None" />
+  </StateType>
+  <StateType id="EncoderProfileType">
+    <S id="0" t="Standard" />
+    <S id="1" t="Printer Performance" />
+    <S id="2" t="Inputs and Outputs" />
+  </StateType>
+  <StateType id="EncoderProfileXAxis">
+    <S id="0" t="Distance" />
+    <S id="1" t="Time" />
+  </StateType>
+  <StateType id="PrintingModeZPP">
+    <S id="0" t="Thermal Transfer" />
+    <S id="1" t="Direct Thermal" />
+    <S id="2" t="Auto-Detect" />
+  </StateType>
+  <StateType id="PrintTriggerModeHPP">
+    <S id="0" t="External Print Sensor" />
+    <S id="1" t="Automatic Print Triggering" />
+  </StateType>
+  <StateType id="WizardSpeedPromptHPP">
+    <S id="0" t="Measure the Print Speed" />
+    <S id="1" t="Type in the Print Speed" />
+  </StateType>
+  <StateType id="WizardLineSpeedPromptHPP">
+    <S id="0" t="Measure the Line Speed" />
+    <S id="1" t="Type in the Line Speed" />
+  </StateType>
+  <StateType id="WizardEncoderSetup">
+    <S id="0" t="Default" />
+    <S id="1" t="Custom" />
+    <S id="2" t="Use Existing" />
+  </StateType>
+  <StateType id="WolkeVariableMode">
+    <S id="0" t="Once" />
+    <S id="1" t="Continuous" />
+  </StateType>
+  <StateType id="DisabledEnabled">
+    <S id="0" t="Disabled" />
+    <S id="1" t="Enabled" />
+  </StateType>
+  <StateType id="Months">
+    <S id="0" t="January" />
+    <S id="1" t="February" />
+    <S id="2" t="March" />
+    <S id="3" t="April" />
+    <S id="4" t="May" />
+    <S id="5" t="June" />
+    <S id="6" t="July" />
+    <S id="7" t="August" />
+    <S id="8" t="September" />
+    <S id="9" t="October" />
+    <S id="10" t="November" />
+    <S id="11" t="December" />
+  </StateType>
+  <StateType id="SundayofMonth">
+    <S id="0" t="First" />
+    <S id="1" t="Second" />
+    <S id="2" t="Third" />
+    <S id="3" t="Fourth" />
+    <S id="4" t="Last" />
+  </StateType>
+</StateTypes>

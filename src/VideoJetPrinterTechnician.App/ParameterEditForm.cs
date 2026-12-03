@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
@@ -14,6 +15,9 @@ namespace VideoJetPrinterTechnician.App
         private readonly ParameterNode _node;
         private Control _editor;
         private Label _validation;
+        private Label _preview;
+        private ComboBox _stateCombo;
+        private IParameterValueEditor _customEditor;
         private string _originalValue;
 
         public string ResultValue { get; private set; }
@@ -30,7 +34,6 @@ namespace VideoJetPrinterTechnician.App
             MaximizeBox = false;
             MinimizeBox = false;
             ShowInTaskbar = false;
-            ClientSize = new Size(620, 300);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.White;
             Font = new Font("Segoe UI", 9F);
@@ -40,12 +43,17 @@ namespace VideoJetPrinterTechnician.App
 
         private void BuildUi()
         {
+            const int formWidth = 680;
+            const int margin = 16;
+            const int editorLeft = 120;
+            const int editorWidth = 524;
+
             var pathLabel = new Label
             {
                 Text = _node.Path,
                 Font = new Font("Segoe UI Semibold", 9F),
-                Location = new Point(16, 14),
-                Size = new Size(588, 34),
+                Location = new Point(margin, 14),
+                Size = new Size(formWidth - margin * 2, 34),
                 AutoEllipsis = true
             };
 
@@ -53,64 +61,90 @@ namespace VideoJetPrinterTechnician.App
             {
                 Text = _node.TypeLabel + (string.IsNullOrEmpty(_node.Description) ? string.Empty : "  •  " + _node.Description),
                 ForeColor = UiHelpers.Muted,
-                Location = new Point(16, 50),
-                Size = new Size(588, 22),
+                Location = new Point(margin, 50),
+                Size = new Size(formWidth - margin * 2, 22),
                 AutoEllipsis = true
             };
 
             var valueLabel = new Label
             {
                 Text = "Значение:",
-                Location = new Point(16, 88),
+                Location = new Point(margin, 88),
                 Size = new Size(100, 22)
             };
 
             _editor = CreateEditor();
-            _editor.Location = new Point(120, 86);
-            _editor.Size = new Size(484, _editor is TextBox textBox && textBox.Multiline ? 90 : 28);
+            _customEditor = _editor as IParameterValueEditor;
+            var editorHeight = _editor is IParameterValueEditor custom ? custom.PreferredHeight : _editor.Height;
+            _editor.Location = new Point(editorLeft, 86);
+            _editor.Size = new Size(editorWidth, editorHeight);
             _editor.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            var previewTop = 86 + editorHeight + 6;
+            _preview = new Label
+            {
+                ForeColor = UiHelpers.Muted,
+                Location = new Point(editorLeft, previewTop),
+                Size = new Size(editorWidth, 22),
+                AutoEllipsis = true,
+                Visible = _customEditor == null
+            };
+
+            var hintTop = previewTop + (_preview.Visible ? 26 : 0);
             var hint = new Label
             {
                 Text = BuildHint(),
                 ForeColor = UiHelpers.Muted,
-                Location = new Point(16, 126),
-                Size = new Size(588, 44)
+                Location = new Point(margin, hintTop),
+                Size = new Size(formWidth - margin * 2, 54)
             };
 
             if (_node.Value != null && _node.Value.Length > 100)
             {
-                hint.Text += Environment.NewLine + "Полное значение: " + _node.Value.Substring(0, Math.Min(_node.Value.Length, 400));
-                hint.Height = 70;
+                hint.Text += Environment.NewLine + "Полное значение: " + _node.Value.Substring(0, Math.Min(_node.Value.Length, 300));
+                hint.Height = 78;
             }
 
             _validation = new Label
             {
                 ForeColor = Color.Firebrick,
-                Location = new Point(16, 196),
-                Size = new Size(588, 22)
+                Location = new Point(margin, hintTop + hint.Height + 6),
+                Size = new Size(formWidth - margin * 2, 22)
+            };
+
+            var footer = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Bottom,
+                Height = 58,
+                FlowDirection = FlowDirection.RightToLeft,
+                WrapContents = false,
+                Padding = new Padding(margin, 12, margin, 10),
+                BackColor = Color.White
             };
 
             var reset = UiHelpers.Button("По умолчанию", (s, e) => ResetToDefault());
-            reset.Location = new Point(16, 232);
+            reset.AutoSize = true;
             reset.Enabled = !string.IsNullOrEmpty(_node.Default) && !_node.IsReadOnly;
 
             var ok = UiHelpers.PrimaryButton("Сохранить", (s, e) => ApplyAndClose());
             ok.AutoSize = false;
-            ok.Size = new Size(104, 32);
-            ok.Location = new Point(408, 230);
-            ok.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            ok.Size = new Size(104, 34);
 
             var cancel = UiHelpers.Button("Отмена", null);
             cancel.AutoSize = false;
-            cancel.Size = new Size(86, 32);
+            cancel.Size = new Size(86, 34);
             cancel.DialogResult = DialogResult.Cancel;
-            cancel.Location = new Point(518, 230);
-            cancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 
-            Controls.AddRange(new Control[] { pathLabel, typeLabel, valueLabel, _editor, hint, _validation, reset, ok, cancel });
+            footer.Controls.Add(cancel);
+            footer.Controls.Add(ok);
+            footer.Controls.Add(reset);
+
+            ClientSize = new Size(formWidth, _validation.Top + _validation.Height + 12 + footer.Height);
+            Controls.AddRange(new Control[] { pathLabel, typeLabel, valueLabel, _editor, _preview, hint, _validation, footer });
             AcceptButton = ok;
             CancelButton = cancel;
+
+            UpdatePreview();
         }
 
         private Control CreateEditor()
@@ -121,7 +155,8 @@ namespace VideoJetPrinterTechnician.App
                 {
                     Text = _node.Kind == ParameterKind.State ? _node.DisplayValue : _node.Value,
                     ReadOnly = true,
-                    BackColor = Color.FromArgb(248, 248, 248)
+                    BackColor = Color.FromArgb(248, 248, 248),
+                    Height = 28
                 };
             }
 
@@ -129,12 +164,31 @@ namespace VideoJetPrinterTechnician.App
             {
                 case ParameterKind.Numeric:
                 {
+                    var numericStateType = ParameterValueCodec.GetStateType(_node);
+                    if (!string.IsNullOrEmpty(numericStateType))
+                    {
+                        if (ParameterValueCodec.IsOutputConfigType(numericStateType))
+                        {
+                            return new OutputConfigEditor(_node);
+                        }
+                        if (ParameterValueCodec.IsInputConfigType(numericStateType))
+                        {
+                            return new InputConfigEditor(_node);
+                        }
+                        if (ParameterValueCodec.LooksLikeBitMask(_node, out _))
+                        {
+                            return new BitMaskEditor(_node);
+                        }
+                        return CreateStateCombo(numericStateType, true);
+                    }
+
                     var numeric = new NumericUpDown
                     {
                         DecimalPlaces = 0,
                         ThousandsSeparator = false,
                         Minimum = int.MinValue,
-                        Maximum = int.MaxValue
+                        Maximum = int.MaxValue,
+                        Height = 28
                     };
                     if (int.TryParse(_node.Min, out var min)) numeric.Minimum = min;
                     if (int.TryParse(_node.Max, out var max)) numeric.Maximum = max;
@@ -144,36 +198,85 @@ namespace VideoJetPrinterTechnician.App
                     return numeric;
                 }
                 case ParameterKind.State:
-                {
-                    var combo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
-                    var maximum = 1;
-                    int.TryParse(_node.Max, out maximum);
-                    if (maximum < 0) maximum = 0;
-                    for (var i = 0; i <= maximum; i++)
-                    {
-                        var label = ValueFormatter.GetStateLabel(_node.StateType, i.ToString(CultureInfo.InvariantCulture));
-                        combo.Items.Add(new StateItem(i, label == null ? i.ToString(CultureInfo.InvariantCulture) : i + " — " + label));
-                    }
-                    var selected = 0;
-                    int.TryParse(_node.Value, out selected);
-                    if (selected < 0) selected = 0;
-                    if (selected >= combo.Items.Count && combo.Items.Count > 0) selected = combo.Items.Count - 1;
-                    if (combo.Items.Count > 0) combo.SelectedIndex = selected;
-                    return combo;
-                }
+                    return CreateStateCombo(ParameterValueCodec.GetStateType(_node) ?? _node.StateType, true);
                 case ParameterKind.DateTime:
-                    return new TextBox { Text = _node.Value, MaxLength = 19 };
+                    return new TextBox { Text = _node.Value, MaxLength = 19, Height = 28 };
                 case ParameterKind.String:
                     return new TextBox
                     {
                         Text = _node.Value,
                         Multiline = (_node.Value ?? string.Empty).Length > 100 || (_node.Value ?? string.Empty).Contains("\n"),
                         ScrollBars = ScrollBars.Vertical,
-                        MaxLength = ParseMaxLength(_node.Max)
+                        MaxLength = ParseMaxLength(_node.Max),
+                        Height = (_node.Value ?? string.Empty).Length > 100 || (_node.Value ?? string.Empty).Contains("\n") ? 90 : 28
                     };
                 default:
-                    return new TextBox { Text = _node.Value, ReadOnly = true };
+                    return new TextBox { Text = _node.Value, ReadOnly = true, Height = 28 };
             }
+        }
+
+        private ComboBox CreateStateCombo(string stateType, bool includeNumericRange)
+        {
+            var combo = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                MaxDropDownItems = 20,
+                DropDownHeight = 300,
+                Height = 28
+            };
+
+            int? max = null;
+            if (int.TryParse(_node.Max, NumberStyles.Integer, CultureInfo.InvariantCulture, out var maxValue) && maxValue >= 0)
+            {
+                max = maxValue;
+            }
+
+            var catalogOptions = ValueFormatter.GetStateOptions(stateType);
+            if (!max.HasValue && catalogOptions.Count == 0)
+            {
+                max = 1;
+            }
+
+            var options = catalogOptions
+                .Where(o => !max.HasValue || o.Id <= max.Value)
+                .ToList();
+            var current = 0;
+            int.TryParse(_node.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out current);
+            if (options.All(o => o.Id != current))
+            {
+                options.Add(new StateOption(current, "Код " + current.ToString(CultureInfo.InvariantCulture)));
+            }
+
+            if (includeNumericRange && max.HasValue && max.Value <= 1000)
+            {
+                var known = new HashSet<int>(options.Select(o => o.Id));
+                for (var i = 0; i <= max.Value; i++)
+                {
+                    if (!known.Contains(i))
+                    {
+                        options.Add(new StateOption(i, "Код " + i.ToString(CultureInfo.InvariantCulture)));
+                    }
+                }
+            }
+
+            foreach (var option in options.OrderBy(o => o.Id))
+            {
+                combo.Items.Add(option);
+            }
+
+            var selected = options.FirstOrDefault(o => o.Id == current);
+            if (selected != null)
+            {
+                combo.SelectedItem = selected;
+            }
+            else if (combo.Items.Count > 0)
+            {
+                combo.SelectedIndex = 0;
+            }
+
+            _stateCombo = combo;
+            combo.SelectedIndexChanged += (s, e) => UpdatePreview();
+            return combo;
         }
 
         private static int ParseMaxLength(string max)
@@ -188,6 +291,23 @@ namespace VideoJetPrinterTechnician.App
             switch (_node.Kind)
             {
                 case ParameterKind.Numeric:
+                    var numericStateType = ParameterValueCodec.GetStateType(_node);
+                    if (!string.IsNullOrEmpty(numericStateType))
+                    {
+                        if (ParameterValueCodec.IsOutputConfigType(numericStateType))
+                        {
+                            return "Выберите событие активации и событие деактивации. Значение хранится как 32-битная маска: старшие 16 бит — активация, младшие 16 бит — деактивация.";
+                        }
+                        if (ParameterValueCodec.IsInputConfigType(numericStateType))
+                        {
+                            return "Значение состоит из байтов: каждый байт задаёт назначение одного входа.";
+                        }
+                        if (ParameterValueCodec.LooksLikeBitMask(_node, out _))
+                        {
+                            return "Параметр является битовой маской. Отметьте нужные биты — числовое значение будет собрано автоматически.";
+                        }
+                        return "Выберите значение из списка. В скобках показан числовой код.";
+                    }
                     return "Введите целое число" + (string.IsNullOrEmpty(_node.Min) ? string.Empty : " от " + _node.Min) +
                            (string.IsNullOrEmpty(_node.Max) ? string.Empty : " до " + _node.Max) + ".";
                 case ParameterKind.State:
@@ -195,7 +315,7 @@ namespace VideoJetPrinterTechnician.App
                 case ParameterKind.DateTime:
                     return "Формат: dd/MM/yyyy HH:mm:ss. Например: 03/12/2026 08:46:54.";
                 case ParameterKind.String:
-                    var parts = new System.Collections.Generic.List<string>();
+                    var parts = new List<string>();
                     if (!string.IsNullOrEmpty(_node.Max)) parts.Add("максимум " + _node.Max + " символов");
                     if (!string.IsNullOrEmpty(_node.Mask)) parts.Add("маска: " + _node.Mask);
                     if (!string.IsNullOrEmpty(_node.StringType)) parts.Add("тип: " + _node.StringType);
@@ -205,9 +325,33 @@ namespace VideoJetPrinterTechnician.App
             }
         }
 
+        private void UpdatePreview()
+        {
+            if (_preview == null || _stateCombo == null) return;
+            if (_stateCombo.SelectedItem is StateOption option)
+            {
+                var code = option.Id.ToString(CultureInfo.InvariantCulture);
+                var label = option.DisplayText;
+                _preview.Text = string.Equals(label, code, StringComparison.Ordinal) ||
+                                string.Equals(label, "Код " + code, StringComparison.Ordinal)
+                    ? "Выбрано: код " + code
+                    : "Выбрано: " + label + "  •  код " + code;
+            }
+            else
+            {
+                _preview.Text = string.Empty;
+            }
+        }
+
         private void ResetToDefault()
         {
             if (string.IsNullOrEmpty(_node.Default)) return;
+            if (_customEditor != null)
+            {
+                _customEditor.SetValue(_node.Default);
+                return;
+            }
+
             switch (_node.Kind)
             {
                 case ParameterKind.Numeric:
@@ -215,13 +359,29 @@ namespace VideoJetPrinterTechnician.App
                         numeric.Value = Math.Min(numeric.Maximum, Math.Max(numeric.Minimum, value));
                     break;
                 case ParameterKind.State:
-                    if (_editor is ComboBox combo && int.TryParse(_node.Default, out var state) && state >= 0 && state < combo.Items.Count)
-                        combo.SelectedIndex = state;
+                    SelectStateByValue(_node.Default);
                     break;
                 case ParameterKind.String:
                 case ParameterKind.DateTime:
                     if (_editor is TextBox textBox) textBox.Text = _node.Default;
                     break;
+            }
+
+            UpdatePreview();
+        }
+
+        private void SelectStateByValue(string value)
+        {
+            if (_editor is ComboBox combo && int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id))
+            {
+                foreach (var item in combo.Items)
+                {
+                    if (item is StateOption option && option.Id == id)
+                    {
+                        combo.SelectedItem = option;
+                        return;
+                    }
+                }
             }
         }
 
@@ -236,23 +396,40 @@ namespace VideoJetPrinterTechnician.App
                 return;
             }
 
+            if (_customEditor != null)
+            {
+                if (!_customEditor.TryGetValue(out value, out var error))
+                {
+                    _validation.Text = error;
+                    return;
+                }
+                ResultValue = value;
+                DialogResult = DialogResult.OK;
+                return;
+            }
+
             switch (_node.Kind)
             {
                 case ParameterKind.Numeric:
-                    if (!(_editor is NumericUpDown numeric))
+                    if (_editor is NumericUpDown numeric)
                     {
-                        _validation.Text = "Некорректный редактор значения.";
-                        return;
+                        value = ((int)numeric.Value).ToString(CultureInfo.InvariantCulture);
+                        break;
                     }
-                    value = ((int)numeric.Value).ToString(CultureInfo.InvariantCulture);
-                    break;
+                    if (_editor is ComboBox numericCombo && numericCombo.SelectedItem is StateOption numericOption)
+                    {
+                        value = numericOption.Id.ToString(CultureInfo.InvariantCulture);
+                        break;
+                    }
+                    _validation.Text = "Некорректный редактор значения.";
+                    return;
                 case ParameterKind.State:
-                    if (!(_editor is ComboBox combo) || combo.SelectedItem == null)
+                    if (!(_editor is ComboBox combo) || !(combo.SelectedItem is StateOption option))
                     {
                         _validation.Text = "Выберите значение.";
                         return;
                     }
-                    value = ((StateItem)combo.SelectedItem).Value.ToString(CultureInfo.InvariantCulture);
+                    value = option.Id.ToString(CultureInfo.InvariantCulture);
                     break;
                 case ParameterKind.DateTime:
                     if (!(_editor is TextBox dateBox) || !ValueFormatter.TryParseDateTime(dateBox.Text, out var date))
@@ -295,14 +472,5 @@ namespace VideoJetPrinterTechnician.App
             ResultValue = value;
             DialogResult = DialogResult.OK;
         }
-
-        private sealed class StateItem
-        {
-            public int Value { get; }
-            public string Text { get; }
-            public StateItem(int value, string text) { Value = value; Text = text; }
-            public override string ToString() => Text;
-        }
     }
 }
-

@@ -7,5 +7,10 @@
     <AssemblyName>VideoJetPrinterTechnician.Core</AssemblyName>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\state-types.xml">
+      <LogicalName>VideoJetPrinterTechnician.Core.Resources.state-types.xml</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>
 

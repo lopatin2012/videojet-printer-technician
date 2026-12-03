@@ -4,16 +4,25 @@
 
 ![Иконка](assets/app-icon-preview.png)
 
+> Сейчас это рабочая демо-версия. Публичный релиз и ZIP-архив ещё не выпускались: сначала доводим редакторы параметров и проверяем на принтерах.
+
 ## Возможности
 
 - **Снятие полного конфига по IP/порту** через протокол ZBC2.
 - **Резервные копии** с понятными именами и историей.
 - **Просмотр и поиск** по дереву параметров.
+- **Понятные значения вместо кодов.** Для параметров, у которых в CLARiTY есть список состояний, показываются названия вариантов: 271 тип и 1427 значений из language-файла, включая `NumOutputConfigNPP`, `NumInputConfigZPP`, `NoYes`, `MeasurementUnits`, `RibbonColour` и другие.
+- **Специальные редакторы составных значений:**
+  - события активации и деактивации выхода (`Output1Config` → `Printer Enters Fault → Printer Leaves Fault`);
+  - назначения входов (`InputConfiguration` → `Print Sensor 1`, `Inhibit Print` и т.д.);
+  - битовые маски с отметкой отдельных битов.
 - **Редактирование** чисел, строк, состояний и даты/времени.
 - **Сравнение** двух конфигураций с подсветкой различий и экспортом в CSV.
 - **Подготовка USB-архива** для восстановления через меню принтера.
 - **Встроенный HTTP-сервис** для автоматизации и запуска по расписанию.
 - **Работа в трее** и автозапуск с Windows.
+
+Списки значений взяты из `en.lang.xml` установленной CLARiTYConfig и встроены в сборку. Поэтому подписи вариантов работают и на компьютере без установленной CLARiTYConfig.
 
 ## Быстрый старт
 
@@ -32,6 +41,18 @@
 `%USERPROFILE%\Documents\VideoJet Printer Technician Archives`
 
 При первом запуске старые архивы из прежней папки автоматически копируются в новую папку.
+
+## Локальная демонстрация
+
+Готовая сборка для показа лежит в `dist`:
+
+- `dist\VideoJetPrinterTechnician\VideoJetPrinterTechnician.exe` — графическая программа;
+- `dist\Service\VideoJetPrinterTechnician.Service.exe` — сервисный режим;
+- `dist\start-minimized.cmd` — запуск в трее;
+- `dist\start-headless-service.cmd` — headless-сервис;
+- `dist\backup-example.cmd` — пример снятия конфига из командной строки.
+
+В `dist` уже могут лежать `ZBC2.dll` и `ZBC2.Interop.dll`. В git и публичные архивы `ZBC2.dll` не попадает: это проприетарный компонент CLARiCOM/Videojet.
 
 ## Встроенный сервис
 
@@ -120,6 +141,16 @@ dotnet build .\VideoJetPrinterTechnician.sln -c Release
 
 Скрипт попробует взять файл из установленной CLARiTYConfig. Без `ZBC2.dll` приложение работает с архивами и USB, но снятие параметров по сети недоступно.
 
+### Обновление списков значений
+
+Встроенный каталог можно пересобрать из language-файла установленной CLARiTYConfig:
+
+```powershell
+.\tools\extract-state-types.ps1
+```
+
+Скрипт читает `en.lang.xml` и обновляет `assets\state-types.xml`. После этого нужно пересобрать решение.
+
 ## Ограничения
 
 - Прямая **запись** параметров по сети пока не включена: используется безопасное USB-восстановление.
@@ -130,17 +161,19 @@ dotnet build .\VideoJetPrinterTechnician.sln -c Release
 
 ```text
 src/
-  VideoJetPrinterTechnician.Core/        модель параметров, парсер, сравнение, архивы, экспорт
+  VideoJetPrinterTechnician.Core/        модель параметров, парсер, сравнение, архивы, экспорт, каталог значений
   VideoJetPrinterTechnician.Protocol/    ZBC2-клиент через ZBC2.dll
   VideoJetPrinterTechnician.ServiceHost/ встроенный HTTP API
   VideoJetPrinterTechnician.App/         WinForms-приложение
   VideoJetPrinterTechnician.Service/     CLI-сервис
+assets/
+  state-types.xml                        встроенный каталог названий состояний
 lib/
-  ZBC2.Interop.dll           interop-обёртка для ZBC2
+  ZBC2.Interop.dll                       interop-обёртка для ZBC2
 vendor/
-  ZBC2.dll                   кладётся локально, в git не входит
+  ZBC2.dll                               кладётся локально, в git не входит
 docs/
-  PROTOCOL.md                заметки по протоколу ZBC2
+  PROTOCOL.md                            заметки по протоколу ZBC2
 ```
 
 ## Статус
@@ -148,5 +181,5 @@ docs/
 - Снятие полного конфига проверено на рабочем принтере VideoJet (1762 параметра).
 - Архивы открываются и сохраняются, сравнение и экспорт работают.
 - Встроенный HTTP-сервис проверен: `/health`, `/backup`, `/list`, `/restore-usb`.
+- Расшифровка списков значений и специальные редакторы добавлены, идёт проверка на архивах разных моделей.
 - Прямое сетевое восстановление — следующий этап.
-

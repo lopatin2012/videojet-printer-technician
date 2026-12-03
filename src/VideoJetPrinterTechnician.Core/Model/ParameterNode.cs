@@ -53,11 +53,13 @@ namespace VideoJetPrinterTechnician.Core.Model
                 switch (Kind)
                 {
                     case ParameterKind.Numeric:
-                        return string.IsNullOrEmpty(NumericType) ? "Число" : NumericType;
+                        if (!string.IsNullOrEmpty(NumericType)) return NumericType;
+                        return string.IsNullOrEmpty(StateType) ? "Число" : StateType;
                     case ParameterKind.String:
                         return string.IsNullOrEmpty(StringType) ? "Строка" : StringType;
                     case ParameterKind.State:
-                        return string.IsNullOrEmpty(StateType) ? "Состояние" : StateType;
+                        if (!string.IsNullOrEmpty(StateType)) return StateType;
+                        return string.IsNullOrEmpty(NumericType) ? "Состояние" : NumericType;
                     case ParameterKind.DateTime:
                         return "Дата/время";
                     case ParameterKind.Blob:
