@@ -46,10 +46,6 @@ namespace VideoJetPrinterTechnician.App
         private TextBox _searchBox;
         private Label _searchInfo;
         private Label _parameterDetails;
-        private ToolTip _parameterTreeToolTip;
-        private Timer _parameterTreeToolTipTimer;
-        private ParameterNode _parameterTreeHoverNode;
-        private Point _parameterTreeHoverPoint;
 
         private TabControl _rightTabs;
         private TabPage _parametersTab;
@@ -539,17 +535,6 @@ namespace VideoJetPrinterTechnician.App
                 ItemHeight = 22
             };
             _parameterTree.AfterSelect += (s, e) => { if (!_suppressEvents) RefreshParameterGrid(); };
-            _parameterTree.MouseMove += ParameterTree_MouseMove;
-            _parameterTree.MouseLeave += (s, e) => HideParameterTreeToolTip();
-            _parameterTreeToolTip = new ToolTip
-            {
-                AutoPopDelay = 15000,
-                InitialDelay = 400,
-                ReshowDelay = 100,
-                ShowAlways = true
-            };
-            _parameterTreeToolTipTimer = new Timer { Interval = 400 };
-            _parameterTreeToolTipTimer.Tick += ParameterTreeToolTipTimer_Tick;
             split.Panel1.Controls.Add(_parameterTree);
 
             var gridPanel = new Panel { Dock = DockStyle.Fill };
@@ -557,7 +542,6 @@ namespace VideoJetPrinterTechnician.App
             _parameterGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             _parameterGrid.ShowCellToolTips = true;
             _parameterGrid.CellMouseEnter += ParameterGrid_CellMouseEnter;
-            _parameterGrid.MouseEnter += (s, e) => HideParameterTreeToolTip();
             var nameColumn = UiHelpers.Column("name", "Параметр", 180);
             nameColumn.FillWeight = 26;
             nameColumn.MinimumWidth = 120;
@@ -1126,9 +1110,12 @@ namespace VideoJetPrinterTechnician.App
                 _parameterDetails.Text = "Выберите параметр.";
                 return;
             }
-            var reason = node.IsReadOnly ? "  •  только чтение: " + (node.ReadOnlyReason ?? "служебное поле") : string.Empty;
-            var description = string.IsNullOrEmpty(node.Description) ? string.Empty : "  •  " + node.Description;
-            _parameterDetails.Text = node.Path + reason + description;
+            var selection = ParameterHints.BuildSelection(node);
+            if (node.IsReadOnly)
+            {
+                selection += "  •  только чтение: " + (node.ReadOnlyReason ?? "служебное поле");
+            }
+            _parameterDetails.Text = selection;
         }
 
         private ParameterNode GetSelectedParameter()
@@ -1177,44 +1164,6 @@ namespace VideoJetPrinterTechnician.App
             {
                 e.CellStyle.ForeColor = Color.Gray;
             }
-        }
-
-        private void ParameterTree_MouseMove(object sender, MouseEventArgs e)
-        {
-            var treeNode = _parameterTree.GetNodeAt(e.Location);
-            var parameter = treeNode?.Tag as ParameterNode;
-            if (ReferenceEquals(parameter, _parameterTreeHoverNode)) return;
-
-            _parameterTreeHoverNode = parameter;
-            _parameterTreeToolTip.Hide(_parameterTree);
-            _parameterTreeToolTipTimer.Stop();
-            if (parameter == null) return;
-
-            _parameterTreeHoverPoint = e.Location;
-            _parameterTreeToolTipTimer.Start();
-        }
-
-        private void ParameterTreeToolTipTimer_Tick(object sender, EventArgs e)
-        {
-            _parameterTreeToolTipTimer.Stop();
-            if (_parameterTreeHoverNode == null) return;
-
-            var text = ReferenceEquals(_parameterTreeHoverNode, _document?.Root)
-                ? ParameterHints.BuildRoot(_document)
-                : ParameterHints.Build(_parameterTreeHoverNode);
-            _parameterTreeToolTip.Show(
-                text,
-                _parameterTree,
-                _parameterTreeHoverPoint.X + 18,
-                _parameterTreeHoverPoint.Y + 18,
-                15000);
-        }
-
-        private void HideParameterTreeToolTip()
-        {
-            _parameterTreeToolTipTimer?.Stop();
-            _parameterTreeHoverNode = null;
-            _parameterTreeToolTip?.Hide(_parameterTree);
         }
 
         private void ParameterGrid_CellMouseEnter(object sender, DataGridViewCellEventArgs e)

@@ -333,7 +333,6 @@ namespace VideoJetPrinterTechnician.Core.Model
                 builder.AppendLine("Формат: каждый байт — назначение одного входа.");
             }
 
-            builder.Append("Путь: ").Append(node.Path ?? string.Empty);
             return Limit(builder.ToString());
         }
 
@@ -346,8 +345,7 @@ namespace VideoJetPrinterTechnician.Core.Model
                 Plural(parameters, "параметр", "параметра", "параметров") + "." + Environment.NewLine +
                 "Показаны все группы, включая служебные (Consumables, MachineControl, Performance)." + Environment.NewLine +
                 "Оригинальное меню CLARiTYConfig может скрывать часть групп в зависимости от модели принтера и режима работы." + Environment.NewLine +
-                "Наведите курсор на папку или параметр, чтобы увидеть пояснение." + Environment.NewLine +
-                "Путь: (корень архива)");
+                "Наведите курсор на параметр в таблице, чтобы увидеть пояснение.");
         }
 
         public static string BuildShort(ParameterNode node)
@@ -373,6 +371,23 @@ namespace VideoJetPrinterTechnician.Core.Model
                 builder.Append("Значение: " + Trim(node.DisplayValue ?? node.Value, 160));
             }
             return Limit(builder.ToString());
+        }
+
+        public static string BuildSelection(ParameterNode node)
+        {
+            if (node == null) return string.Empty;
+            var english = GetEnglishName(node);
+            var russian = Translate(english);
+            var title = FormatTitle(russian, english);
+            if (node.IsFolder)
+            {
+                var parameters = node.Descendants().Count(n => !n.IsFolder);
+                return title + "  •  папка, " + parameters.ToString(CultureInfo.InvariantCulture) + " " +
+                       Plural(parameters, "параметр", "параметра", "параметров");
+            }
+
+            var value = Trim(node.DisplayValue ?? node.Value, 120);
+            return title + "  •  " + DescribeType(node) + "  •  значение: " + value;
         }
 
         public static string GetEnglishName(ParameterNode node)
@@ -486,7 +501,6 @@ namespace VideoJetPrinterTechnician.Core.Model
             {
                 builder.AppendLine("Пояснение (англ.): " + Trim(vendorDescription, 450));
             }
-            builder.Append("Путь: ").Append(node.Path ?? string.Empty);
             return Limit(builder.ToString());
         }
 
