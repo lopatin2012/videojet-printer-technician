@@ -65,6 +65,10 @@ namespace VideoJetPrinterTechnician.App
         private NumericUpDown _baudRate;
         private Label _printerStatus;
         private Button _connectButton;
+        private Button _loadButton;
+        private Button _writeButton;
+        private Button _findButton;
+        private bool _networkBusy;
         private ToolStripButton _saveButton;
         private ToolStripButton _backupButton;
         private ToolStripButton _compareButton;
@@ -211,7 +215,7 @@ namespace VideoJetPrinterTechnician.App
             printer.DropDownItems.Add(new ToolStripMenuItem("Проверить связь", null, (s, e) => ConnectTest()));
             printer.DropDownItems.Add(new ToolStripSeparator());
             printer.DropDownItems.Add(new ToolStripMenuItem("Загрузить из принтера", null, (s, e) => DownloadFromPrinter()));
-            printer.DropDownItems.Add(new ToolStripMenuItem("Записать в принтер", null, (s, e) => ShowNetworkNotReady()));
+            printer.DropDownItems.Add(new ToolStripMenuItem("Записать в принтер", null, (s, e) => WriteToPrinter()));
             printer.DropDownItems.Add(new ToolStripSeparator());
             printer.DropDownItems.Add(new ToolStripMenuItem("Настройки...", null, (s, e) => OpenSettings()));
 
@@ -363,8 +367,13 @@ namespace VideoJetPrinterTechnician.App
 
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, Padding = new Padding(0, 6, 0, 0) };
             _connectButton = UiHelpers.Button("Проверить связь", (s, e) => ConnectTest());
+            _findButton = UiHelpers.Button("Найти принтер", async (s, e) => await FindPrintersAsync(false));
+            _loadButton = UiHelpers.PrimaryButton("Загрузить", (s, e) => DownloadFromPrinter());
+            _writeButton = UiHelpers.Button("Записать в принтер", (s, e) => WriteToPrinter());
             buttons.Controls.Add(_connectButton);
-            buttons.Controls.Add(UiHelpers.PrimaryButton("Загрузить", (s, e) => DownloadFromPrinter()));
+            buttons.Controls.Add(_findButton);
+            buttons.Controls.Add(_loadButton);
+            buttons.Controls.Add(_writeButton);
             buttons.Controls.Add(UiHelpers.Button("Восстановить (USB)", (s, e) => PrepareUsb()));
             layout.Controls.Add(buttons, 0, 5);
             layout.SetColumnSpan(buttons, 2);
@@ -383,8 +392,9 @@ namespace VideoJetPrinterTechnician.App
 
             var note = new Label
             {
-                Text = "Прямой обмен параметрами использует протокол ZBC2. Если принтер не отвечает по сети, " +
-                       "создайте архив на самом принтере через USB и откройте его в программе.",
+                Text = "Прямой обмен параметрами использует протокол ZBC2: «Загрузить» снимает параметры с принтера, " +
+                       "«Записать в принтер» передаёт открытый архив по сети (перед записью автоматически создаётся резервная копия). " +
+                       "Если IP-адрес неизвестен, нажмите «Найти принтер». Если принтер не отвечает по сети, используйте USB-архив.",
                 ForeColor = UiHelpers.Muted,
                 Dock = DockStyle.Fill,
                 AutoSize = false,
@@ -461,6 +471,13 @@ namespace VideoJetPrinterTechnician.App
                        "  \"name\": \"Line1\"\r\n" +
                        "}\r\n\r\n" +
                        "GET  /list\r\n\r\n" +
+                       "POST /write\r\n" +
+                       "{\r\n" +
+                       "  \"host\": \"10.0.0.10\",\r\n" +
+                       "  \"port\": 3001,\r\n" +
+                       "  \"archive\": \"C:\\\\Backups\\\\archive\",\r\n" +
+                       "  \"backup\": true\r\n" +
+                       "}\r\n\r\n" +
                        "POST /restore-usb\r\n" +
                        "{\r\n" +
                        "  \"archive\": \"C:\\\\Backups\\\\archive\",\r\n" +
@@ -721,7 +738,8 @@ namespace VideoJetPrinterTechnician.App
                 StartLocalService();
             }
 
-            if (args.Any(a => string.Equals(a, "--backup", StringComparison.OrdinalIgnoreCase)))
+            var backupArg = args.Any(a => string.Equals(a, "--backup", StringComparison.OrdinalIgnoreCase));
+            if (backupArg)
             {
                 var host = GetArgument(args, "--host");
                 var portText = GetArgument(args, "--port");
@@ -735,10 +753,15 @@ namespace VideoJetPrinterTechnician.App
                 }
             }
 
-            if (args.Any(a => string.Equals(a, "--minimized", StringComparison.OrdinalIgnoreCase)) ||
-                _settings.StartMinimized)
+            var minimizedArg = args.Any(a => string.Equals(a, "--minimized", StringComparison.OrdinalIgnoreCase));
+            if (minimizedArg || _settings.StartMinimized)
             {
                 MinimizeToTray();
+            }
+            else if (!backupArg && string.IsNullOrWhiteSpace(_printerHost.Text))
+            {
+                // При первом запуске без сохранённого адреса сразу ищем принтер в локальной сети.
+                _ = FindPrintersAsync(true);
             }
         }
 
@@ -1726,8 +1749,19 @@ namespace VideoJetPrinterTechnician.App
             }
         }
 
+        private void SetNetworkBusy(bool busy)
+        {
+            _networkBusy = busy;
+            if (_connectButton != null) _connectButton.Enabled = !busy;
+            if (_loadButton != null) _loadButton.Enabled = !busy;
+            if (_writeButton != null) _writeButton.Enabled = !busy;
+            if (_findButton != null) _findButton.Enabled = !busy;
+            Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
+        }
+
         private async void ConnectTest()
         {
+            if (_networkBusy) return;
             var host = _printerHost.Text.Trim();
             if (!int.TryParse(_printerPort.Value.ToString(), out var port))
             {
@@ -1740,44 +1774,105 @@ namespace VideoJetPrinterTechnician.App
                 return;
             }
 
-            _connectButton.Enabled = false;
+            SetNetworkBusy(true);
             _printerStatus.ForeColor = UiHelpers.Muted;
             _printerStatus.Text = $"Проверка {host}:{port}...";
             _statusLabel.Text = "Проверка связи...";
-
-            var client = new TcpClient();
+            AppendLog($"Проверка связи с {host}:{port}...");
             try
             {
-                var connectTask = client.ConnectAsync(host, port);
-                var completed = await Task.WhenAny(connectTask, Task.Delay(4000));
-                if (completed != connectTask)
+                var result = await Zbc2EndpointProbe.ProbeAsync(host, port, 2500);
+                if (result.IsPrinter)
+                {
+                    _printerStatus.ForeColor = Color.ForestGreen;
+                    _printerStatus.Text = result.Message;
+                    _statusLabel.Text = "Принтер отвечает.";
+                    AppendLog(result.Message);
+                    SavePrinterSettings();
+                    SettingsStore.Save(_settings);
+                }
+                else
                 {
                     _printerStatus.ForeColor = Color.Firebrick;
-                    _printerStatus.Text = "Нет ответа за 4 секунды. Проверьте IP, порт и сеть.";
-                    AppendLog($"Проверка {host}:{port} — таймаут.");
-                    return;
+                    _printerStatus.Text = result.Message;
+                    _statusLabel.Text = "Принтер не отвечает.";
+                    AppendLog($"Проверка {host}:{port}: {result.Message}");
                 }
-                await connectTask;
-                _printerStatus.ForeColor = Color.ForestGreen;
-                _printerStatus.Text = "TCP-порт доступен. Для обмена параметрами нужен ответ протокола ZBC2.";
-                AppendLog($"TCP-порт {host}:{port} доступен.");
-                _statusLabel.Text = "Порт доступен.";
             }
             catch (Exception ex)
             {
                 _printerStatus.ForeColor = Color.Firebrick;
                 _printerStatus.Text = "Ошибка связи: " + ex.Message;
+                _statusLabel.Text = "Ошибка проверки связи.";
                 AppendLog($"Ошибка проверки {host}:{port}: {ex.Message}");
             }
             finally
             {
-                client.Close();
-                _connectButton.Enabled = true;
+                SetNetworkBusy(false);
+            }
+        }
+
+        private async Task FindPrintersAsync(bool silent)
+        {
+            if (_networkBusy) return;
+            var port = (int)_printerPort.Value;
+            SetNetworkBusy(true);
+            _printerStatus.ForeColor = UiHelpers.Muted;
+            _printerStatus.Text = "Поиск принтеров VideoJet в локальной сети...";
+            _statusLabel.Text = "Поиск принтеров...";
+            AppendLog($"Поиск принтеров VideoJet в локальной сети (порт {port})...");
+            try
+            {
+                var found = await Zbc2EndpointProbe.DiscoverAsync(port);
+                if (found.Count == 0)
+                {
+                    _printerStatus.ForeColor = silent ? UiHelpers.Muted : Color.Firebrick;
+                    _printerStatus.Text = "Принтер в локальной сети не найден. Укажите IP-адрес вручную или проверьте сеть.";
+                    _statusLabel.Text = "Принтер не найден.";
+                    AppendLog("Поиск принтеров: найдено 0.");
+                    if (!silent)
+                    {
+                        UiHelpers.ShowInfo(this,
+                            "Принтеры VideoJet в локальной сети не найдены.\n\n" +
+                            "Проверьте сетевое подключение, порт " + port + " и укажите IP-адрес принтера вручную.");
+                    }
+                    return;
+                }
+
+                foreach (var ip in found)
+                {
+                    AppendLog("Найден принтер VideoJet: " + ip + ":" + port);
+                }
+                _printerHost.Text = found[0];
+                SavePrinterSettings();
+                SettingsStore.Save(_settings);
+                _printerStatus.ForeColor = Color.ForestGreen;
+                _printerStatus.Text = "Найден принтер VideoJet: " + string.Join(", ", found) + ".";
+                _statusLabel.Text = "Принтер найден: " + found[0];
+                if (!silent)
+                {
+                    UiHelpers.ShowInfo(this,
+                        "Найдены принтеры VideoJet:\n" + string.Join("\n", found) +
+                        "\n\nIP-адрес " + found[0] + " подставлен в поле «IP-адрес».");
+                }
+            }
+            catch (Exception ex)
+            {
+                _printerStatus.ForeColor = Color.Firebrick;
+                _printerStatus.Text = "Ошибка поиска принтеров: " + ex.Message;
+                _statusLabel.Text = "Ошибка поиска принтеров.";
+                AppendLog("Ошибка поиска принтеров: " + ex.Message);
+                if (!silent) UiHelpers.ShowError(this, "Не удалось выполнить поиск принтеров.", ex);
+            }
+            finally
+            {
+                SetNetworkBusy(false);
             }
         }
 
         private void DownloadFromPrinter()
         {
+            if (_networkBusy) return;
             var host = _printerHost.Text.Trim();
             var port = (int)_printerPort.Value;
             if (string.IsNullOrWhiteSpace(host))
@@ -1794,8 +1889,7 @@ namespace VideoJetPrinterTechnician.App
             }
             if (!ConfirmDiscardChanges()) return;
 
-            Cursor = Cursors.WaitCursor;
-            _connectButton.Enabled = false;
+            SetNetworkBusy(true);
             _printerStatus.ForeColor = UiHelpers.Muted;
             _printerStatus.Text = $"Загрузка параметров с {host}:{port}...";
             _statusLabel.Text = "Загрузка параметров с принтера...";
@@ -1809,6 +1903,8 @@ namespace VideoJetPrinterTechnician.App
                 var name = "Backup " + SanitizeHost(host) + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
                 var entry = _store.SaveBackup(document, name);
                 SetDocument(ArchiveParser.Load(entry.FilePath));
+                SavePrinterSettings();
+                SettingsStore.Save(_settings);
                 _printerStatus.ForeColor = Color.ForestGreen;
                 _printerStatus.Text = "Параметры получены и сохранены в архив.";
                 _statusLabel.Text = "Параметры принтера получены.";
@@ -1824,8 +1920,7 @@ namespace VideoJetPrinterTechnician.App
             }
             finally
             {
-                Cursor = Cursors.Default;
-                _connectButton.Enabled = true;
+                SetNetworkBusy(false);
             }
         }
 
@@ -1834,15 +1929,119 @@ namespace VideoJetPrinterTechnician.App
             return (host ?? string.Empty).Replace('.', '-').Replace(':', '-').Replace(' ', '_');
         }
 
-        private void ShowNetworkNotReady()
+        private void WriteToPrinter()
         {
-            UiHelpers.ShowInfo(this,
-                "Запись параметров напрямую в принтер пока не включена.\n\n" +
-                "Как восстановить настройки сейчас:\n" +
-                "1. Откройте нужный архив в программе.\n" +
-                "2. Скопируйте его на USB-накопитель в папку Archives.\n" +
-                "3. На принтере: Tools → Setup → Control → Parameter Archives → Restore Archive.\n\n" +
-                "Снятие параметров по сети уже работает: кнопка «Загрузить» на вкладке «Принтер».");
+            if (_networkBusy) return;
+            var host = _printerHost.Text.Trim();
+            var port = (int)_printerPort.Value;
+            if (string.IsNullOrWhiteSpace(host))
+            {
+                UiHelpers.ShowInfo(this, "Укажите IP-адрес принтера.");
+                return;
+            }
+            if (!File.Exists(Zbc2NativeClient.DllPath))
+            {
+                UiHelpers.ShowError(this,
+                    "Не найден ZBC2.dll.\n\n" +
+                    "Положите ZBC2.dll рядом с программой (папка " + AppDomain.CurrentDomain.BaseDirectory + ").");
+                return;
+            }
+
+            ArchiveDocument targetDocument;
+            string sourceLabel;
+            string sourcePath = null;
+            if (_document != null)
+            {
+                targetDocument = _document;
+                sourceLabel = _document.FileName + (_document.IsDirty ? " (несохранённые изменения)" : string.Empty);
+                sourcePath = _document.FilePath;
+            }
+            else
+            {
+                var entry = _archiveTree.SelectedNode?.Tag as ArchiveEntry;
+                if (entry == null)
+                {
+                    UiHelpers.ShowInfo(this, "Откройте архив или выберите его в списке слева.");
+                    return;
+                }
+                try
+                {
+                    targetDocument = ArchiveParser.Load(entry.FilePath);
+                }
+                catch (Exception ex)
+                {
+                    UiHelpers.ShowError(this, "Не удалось открыть архив.", ex);
+                    return;
+                }
+                sourceLabel = entry.FileName;
+                sourcePath = entry.FilePath;
+            }
+
+            string writeXml;
+            try
+            {
+                writeXml = ArchiveWriter.ToXml(targetDocument);
+            }
+            catch (Exception ex)
+            {
+                UiHelpers.ShowError(this, "Не удалось подготовить архив к записи.", ex);
+                return;
+            }
+
+            if (!UiHelpers.Confirm(this,
+                "Записать настройки в принтер " + host + ":" + port + "?\n\n" +
+                "Архив: " + sourceLabel + "\n" +
+                (string.IsNullOrEmpty(sourcePath) ? string.Empty : sourcePath + "\n") + "\n" +
+                "Перед записью программа автоматически снимет резервную копию текущих параметров принтера."))
+            {
+                return;
+            }
+
+            SetNetworkBusy(true);
+            _printerStatus.ForeColor = UiHelpers.Muted;
+            _printerStatus.Text = $"Запись параметров в {host}:{port}...";
+            _statusLabel.Text = "Запись параметров в принтер...";
+            AppendLog($"Запись архива «{sourceLabel}» в {host}:{port}...");
+            try
+            {
+                var client = new Zbc2NativeClient();
+                var connection = new PrinterConnection(host, port, 30000);
+
+                AppendLog("Снятие резервной копии текущих параметров принтера...");
+                var currentXml = client.DownloadParameters(connection);
+                var currentDocument = ArchiveParser.Parse(currentXml, null);
+                var backupName = "Before write " + SanitizeHost(host) + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
+                var backupEntry = _store.SaveBackup(currentDocument, backupName);
+                AppendLog("Резервная копия перед записью: " + backupEntry.FilePath);
+
+                client.WriteParameters(connection, writeXml);
+                SavePrinterSettings();
+                SettingsStore.Save(_settings);
+                RefreshArchiveTree();
+                RefreshCompareSources();
+                _printerStatus.ForeColor = Color.ForestGreen;
+                _printerStatus.Text = "Параметры записаны в принтер.";
+                _statusLabel.Text = "Параметры записаны в принтер.";
+                AppendLog("Параметры записаны в принтер " + host + ":" + port + ".");
+                if (!_silent)
+                {
+                    UiHelpers.ShowInfo(this,
+                        "Параметры записаны в принтер " + host + ":" + port + ".\n\n" +
+                        "Резервная копия состояния до записи:\n" + backupEntry.FilePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                _printerStatus.ForeColor = Color.Firebrick;
+                _printerStatus.Text = "Ошибка записи: " + ex.Message;
+                _statusLabel.Text = "Ошибка записи параметров.";
+                AppendLog("Ошибка записи параметров: " + ex.Message);
+                if (!_silent) UiHelpers.ShowError(this, "Не удалось записать параметры в принтер.", ex);
+            }
+            finally
+            {
+                SetNetworkBusy(false);
+            }
         }
 
         private void OpenSettings()

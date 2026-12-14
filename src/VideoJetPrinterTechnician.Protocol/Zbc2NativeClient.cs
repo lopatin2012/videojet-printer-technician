@@ -22,10 +22,16 @@ namespace VideoJetPrinterTechnician.Protocol
         }
     }
 
+    public sealed class PrinterConnectionException : Exception
+    {
+        public PrinterConnectionException(string message) : base(message) { }
+    }
+
     public sealed class Zbc2NativeClient
     {
         public const string UploadRequest = "<?xml version=\"1.0\" ?><Params><Col id=\"\" getFlags=\"10\" getDepth=\"-1\"/></Params>";
 
+        private static readonly object SyncRoot = new object();
         private static string _dllPath;
 
         public static string DllPath
@@ -46,6 +52,20 @@ namespace VideoJetPrinterTechnician.Protocol
 
         public string DownloadParameters(PrinterConnection connection)
         {
+            return SendRequest(connection, UploadRequest, true);
+        }
+
+        public string WriteParameters(PrinterConnection connection, string xml)
+        {
+            if (string.IsNullOrWhiteSpace(xml))
+            {
+                throw new ArgumentException("Пустой XML для записи параметров.", nameof(xml));
+            }
+            return SendRequest(connection, xml, false);
+        }
+
+        private string SendRequest(PrinterConnection connection, string requestXml, bool requireXmlResponse)
+        {
             if (connection == null) throw new ArgumentNullException(nameof(connection));
             if (string.IsNullOrWhiteSpace(connection.Host)) throw new ArgumentException("Не указан IP-адрес принтера.", nameof(connection));
 
@@ -56,6 +76,35 @@ namespace VideoJetPrinterTechnician.Protocol
                     "Не найден ZBC2.dll. Положите его рядом с программой или укажите путь в настройках.", dll);
             }
 
+            lock (SyncRoot)
+            {
+                // После быстрой проверки/поиска принтер около 5 секунд не принимает
+                // новую ZBC2-сессию, поэтому даём такой попытке чуть больше времени.
+                var recentProbe = Zbc2EndpointProbe.WasProbedRecently(connection.Host, connection.Port, 8000);
+                var connectTimeout = recentProbe ? 10000 : Math.Max(1500, Math.Min(connection.TimeoutMs, 4000));
+                try
+                {
+                    return SendRequestOnce(connection, requestXml, requireXmlResponse, dll, connectTimeout);
+                }
+                catch (PrinterConnectionException)
+                {
+                    if (recentProbe) throw;
+                    // Не удалось создать ZBC2-сессию. Проверяем, отвечает ли адрес
+                    // как принтер VideoJet, чтобы не ждать полный 30-секундный таймаут
+                    // и объяснить ошибку, если указан IP другого устройства.
+                    var probe = Zbc2EndpointProbe.ProbeAsync(connection.Host, connection.Port, 1500)
+                        .ConfigureAwait(false).GetAwaiter().GetResult();
+                    if (!probe.IsPrinter)
+                    {
+                        throw new PrinterConnectionException(probe.Message);
+                    }
+                    throw;
+                }
+            }
+        }
+
+        private string SendRequestOnce(PrinterConnection connection, string requestXml, bool requireXmlResponse, string dll, int connectTimeout)
+        {
             IntPtr module = IntPtr.Zero;
             IZBC2MasterSession session = null;
             IClassFactory factory = null;
@@ -95,10 +144,10 @@ namespace VideoJetPrinterTechnician.Protocol
                 session = (IZBC2MasterSession)Marshal.GetObjectForIUnknown(sessionPtr);
 
                 session.SetTCPIPConnection(connection.Host, connection.Port);
-                WaitForConnection(session, connection.TimeoutMs);
+                WaitForConnection(session, connection.Host, connection.Port, connectTimeout);
 
                 var monitor = new ResponseMonitor();
-                var messageId = session.SendXML(UploadRequest, monitor);
+                var messageId = session.SendXML(requestXml, monitor);
                 var deadline = DateTime.UtcNow.AddMilliseconds(connection.TimeoutMs);
                 while (!monitor.Completed && DateTime.UtcNow < deadline)
                 {
@@ -109,7 +158,7 @@ namespace VideoJetPrinterTechnician.Protocol
                 if (!monitor.Completed)
                 {
                     throw new TimeoutException(
-                        "Принтер не вернул параметры за " + connection.TimeoutMs + " мс. " +
+                        "Принтер не ответил за " + connection.TimeoutMs + " мс. " +
                         "Проверьте IP/порт и состояние принтера.");
                 }
 
@@ -118,12 +167,12 @@ namespace VideoJetPrinterTechnician.Protocol
                     throw new InvalidOperationException("Ошибка протокола: " + monitor.Error + " (сообщение " + messageId + ").");
                 }
 
-                if (string.IsNullOrEmpty(monitor.Xml))
+                if (requireXmlResponse && string.IsNullOrEmpty(monitor.Xml))
                 {
                     throw new InvalidOperationException("Принтер вернул пустой ответ параметров.");
                 }
 
-                return monitor.Xml;
+                return monitor.Xml ?? string.Empty;
             }
             finally
             {
@@ -148,19 +197,19 @@ namespace VideoJetPrinterTechnician.Protocol
             }
         }
 
-        private static void WaitForConnection(IZBC2MasterSession session, int timeoutMs)
+        private static void WaitForConnection(IZBC2MasterSession session, string host, int port, int timeoutMs)
         {
             var watch = Stopwatch.StartNew();
             while (watch.ElapsedMilliseconds < timeoutMs)
             {
                 Application.DoEvents();
-                var status = session.ConnectionStatus;
-                if (status == EConnectionStatus.CS_CONNECTED) return;
-                Thread.Sleep(100);
+                if (session.ConnectionStatus == EConnectionStatus.CS_CONNECTED) return;
+                Thread.Sleep(50);
             }
 
-            throw new TimeoutException(
-                "Не удалось подключиться к принтеру за " + timeoutMs + " мс. Текущий статус: " + session.ConnectionStatus + ".");
+            throw new PrinterConnectionException(
+                "Принтер " + host + ":" + port + " ответил на сетевую проверку, но ZBC2-сессия не установилась за " +
+                timeoutMs + " мс. Повторите попытку; если ошибка повторяется, проверьте принтер или используйте USB-архив.");
         }
 
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]

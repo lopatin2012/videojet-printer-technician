@@ -24,6 +24,16 @@ namespace VideoJetPrinterTechnician.ServiceHost
         public int port { get; set; }
     }
 
+    public sealed class WriteResult
+    {
+        public bool ok { get; set; }
+        public string archive { get; set; }
+        public string backup { get; set; }
+        public int parameters { get; set; }
+        public string host { get; set; }
+        public int port { get; set; }
+    }
+
     public sealed class LocalApiServer : IDisposable
     {
         private readonly int _port;
@@ -149,6 +159,9 @@ namespace VideoJetPrinterTechnician.ServiceHost
                 case "list":
                     return ListArchives(request);
 
+                case "write":
+                    return Write(request);
+
                 case "restore-usb":
                     return RestoreUsb(request);
 
@@ -157,7 +170,7 @@ namespace VideoJetPrinterTechnician.ServiceHost
                     {
                         ok = false,
                         error = "unknown endpoint",
-                        endpoints = new[] { "/health", "/backup", "/list", "/restore-usb" }
+                        endpoints = new[] { "/health", "/backup", "/write", "/list", "/restore-usb" }
                     }));
             }
         }
@@ -201,6 +214,73 @@ namespace VideoJetPrinterTechnician.ServiceHost
                 }).GetAwaiter().GetResult();
 
                 Log("Backup: " + host + ":" + port + " -> " + result.path);
+                return new ApiResponse(200, Json(result));
+            }
+            catch (Exception ex)
+            {
+                return new ApiResponse(500, Json(new { ok = false, error = ex.Message }));
+            }
+        }
+
+        private ApiResponse Write(HttpRequest request)
+        {
+            var body = request.ReadJson();
+            var host = Value(request, body, "host");
+            var port = IntValue(request, body, "port", 3001);
+            var archive = Value(request, body, "archive");
+            var timeout = IntValue(request, body, "timeout", 30000);
+            var folder = Value(request, body, "folder");
+            var safetyBackup = BoolValue(request, body, "backup", true);
+            if (string.IsNullOrWhiteSpace(host))
+            {
+                return new ApiResponse(400, Json(new { ok = false, error = "host is required" }));
+            }
+            if (port < 1 || port > 65535)
+            {
+                return new ApiResponse(400, Json(new { ok = false, error = "invalid port" }));
+            }
+            if (string.IsNullOrWhiteSpace(archive) || !File.Exists(archive))
+            {
+                return new ApiResponse(400, Json(new { ok = false, error = "archive not found" }));
+            }
+            if (timeout < 1000 || timeout > 600000)
+            {
+                return new ApiResponse(400, Json(new { ok = false, error = "invalid timeout" }));
+            }
+
+            try
+            {
+                var result = _sta.RunAsync(() =>
+                {
+                    var document = ArchiveParser.Load(archive);
+                    var writeXml = ArchiveWriter.ToXml(document);
+                    var client = new Zbc2NativeClient();
+                    var connection = new PrinterConnection(host, port, timeout);
+                    string backupPath = null;
+                    if (safetyBackup)
+                    {
+                        var currentXml = client.DownloadParameters(connection);
+                        var currentDocument = ArchiveParser.Parse(currentXml, null);
+                        var store = new ArchiveStore(string.IsNullOrWhiteSpace(folder) ? _archiveFolder : folder);
+                        var backupName = "Before write " + host.Replace('.', '-') + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
+                        var entry = store.SaveBackup(currentDocument, backupName);
+                        backupPath = entry.FilePath;
+                    }
+
+                    client.WriteParameters(connection, writeXml);
+                    return new WriteResult
+                    {
+                        ok = true,
+                        archive = archive,
+                        backup = backupPath,
+                        parameters = document.Leaves().Count(),
+                        host = host,
+                        port = port
+                    };
+                }).GetAwaiter().GetResult();
+
+                Log("Write: " + archive + " -> " + host + ":" + port +
+                    (string.IsNullOrEmpty(result.backup) ? string.Empty : ", backup: " + result.backup));
                 return new ApiResponse(200, Json(result));
             }
             catch (Exception ex)
@@ -268,6 +348,16 @@ namespace VideoJetPrinterTechnician.ServiceHost
         {
             var text = Value(request, body, name);
             return int.TryParse(text, out var value) ? value : fallback;
+        }
+
+        private static bool BoolValue(HttpRequest request, Dictionary<string, object> body, string name, bool fallback)
+        {
+            var text = Value(request, body, name);
+            if (string.IsNullOrWhiteSpace(text)) return fallback;
+            if (bool.TryParse(text, out var value)) return value;
+            if (text == "1") return true;
+            if (text == "0") return false;
+            return fallback;
         }
 
         private static void WriteResponse(NetworkStream stream, int status, string json)
