@@ -34,6 +34,8 @@ namespace VideoJetPrinterTechnician.Service
                         return Check(args);
                     case "backup":
                         return Backup(args);
+                    case "write":
+                        return Write(args);
                     case "import":
                         return Import(args);
                     case "list":
@@ -101,6 +103,54 @@ namespace VideoJetPrinterTechnician.Service
             var entry = store.SaveBackup(document, archiveName);
             Console.WriteLine("Сохранено: " + entry.FilePath);
             Console.WriteLine($"Параметров: {document.Leaves().Count()}");
+            return 0;
+        }
+
+        private static int Write(string[] args)
+        {
+            var host = Required(args, "--host");
+            var port = IntOption(args, "--port", 3001);
+            var timeout = IntOption(args, "--timeout", 30000);
+            var archive = Required(args, "--archive");
+            var folder = Option(args, "--folder", ArchiveStore.DefaultFolder);
+            var safetyBackup = !HasFlag(args, "--no-backup");
+
+            if (!File.Exists(archive))
+            {
+                Console.Error.WriteLine("Архив не найден: " + archive);
+                return 1;
+            }
+            if (timeout < 1000 || timeout > 600000)
+            {
+                Console.Error.WriteLine("Некорректный таймаут: " + timeout);
+                return 2;
+            }
+
+            var document = ArchiveParser.Load(archive);
+            var writeXml = ArchiveWriter.ToXml(document);
+            var client = new Zbc2NativeClient();
+            var connection = new PrinterConnection(host, port, timeout);
+
+            string backupPath = null;
+            if (safetyBackup)
+            {
+                Console.WriteLine($"Снятие резервной копии с {host}:{port} перед записью...");
+                var currentXml = client.DownloadParameters(connection);
+                var currentDocument = ArchiveParser.Parse(currentXml, null);
+                var store = new ArchiveStore(folder);
+                var backupName = "Before write " + host.Replace('.', '-') + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
+                var entry = store.SaveBackup(currentDocument, backupName);
+                backupPath = entry.FilePath;
+                Console.WriteLine("Резервная копия: " + backupPath);
+            }
+
+            Console.WriteLine($"Запись {document.Leaves().Count()} параметров из {archive} в {host}:{port}...");
+            client.WriteParameters(connection, writeXml);
+            Console.WriteLine("Параметры записаны в принтер.");
+            if (!string.IsNullOrEmpty(backupPath))
+            {
+                Console.WriteLine("Для отката используйте: write --host " + host + " --archive \"" + backupPath + "\" --no-backup");
+            }
             return 0;
         }
 
@@ -253,6 +303,11 @@ namespace VideoJetPrinterTechnician.Service
             return int.TryParse(value, out var parsed) ? parsed : fallback;
         }
 
+        private static bool HasFlag(string[] args, string name)
+        {
+            return args.Any(a => string.Equals(a, name, StringComparison.OrdinalIgnoreCase));
+        }
+
         private static void PrintHelp()
         {
             Console.WriteLine("VideoJet Printer Technician Service");
@@ -261,6 +316,7 @@ namespace VideoJetPrinterTechnician.Service
             Console.WriteLine("Команды:");
             Console.WriteLine("  check --host 10.0.0.10 [--port 3001]");
             Console.WriteLine("  backup --host 10.0.0.10 [--port 3001] [--folder <папка>] [--name <имя>]");
+            Console.WriteLine("  write --host 10.0.0.10 --archive <архив> [--port 3001] [--folder <папка>] [--no-backup]");
             Console.WriteLine("  import --file <архив> [--folder <папка>] [--name <имя>]");
             Console.WriteLine("  list [--folder <папка>]");
             Console.WriteLine("  restore-usb --archive <архив> --drive X:");
@@ -268,7 +324,7 @@ namespace VideoJetPrinterTechnician.Service
             Console.WriteLine("  export --file <архив> --csv <файл> | --json <файл>");
             Console.WriteLine("  serve [--port 8099] [--bind localhost|any] [--folder <папка>] [--key <ключ>]");
             Console.WriteLine();
-            Console.WriteLine("Для backup рядом с программой должен лежать ZBC2.dll (уже копируется при сборке).");
+            Console.WriteLine("Для backup и write рядом с программой должен лежать ZBC2.dll (уже копируется при сборке).");
         }
     }
 }
