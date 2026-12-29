@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build
+        run: dotnet build .\VideoJetPrinterTechnician.sln -c Release
+
+      - name: Smoke test Service CLI
+        shell: pwsh
+        run: |
+          .\src\VideoJetPrinterTechnician.Service\bin\Release\net48\VideoJetPrinterTechnician.Service.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
